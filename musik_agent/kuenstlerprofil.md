@@ -19,7 +19,9 @@ der Agent liest sie bei jedem Lauf neu. Eine eigene Version kannst du mit
 
 ## Sound
 - Mischung aus Hip-Hop/Rap und Punk: Rap-Strophen über harte Drums oder Boom-Bap,
-  Refrains zum Mitschreien mit verzerrten Gitarren, Gang-Vocals, Punk-Energie.
+  Refrains zum Mitschreien mit verzerrten Gitarren, gestapelte Studio-Shouts, Punk-Energie.
+- Reiner Studio-Sound: kein Live-Publikum, kein Jubel, keine Crowd-Geräusche.
+- Kein Schlager, kein EDM, keine Pop-Vocals, kein übertriebenes Auto-Tune.
 - Tempo eher schnell (90 bis 170 BPM), rohe Produktion, wütend aber tanzbar.
 
 ## Sprache

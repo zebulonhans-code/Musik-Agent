@@ -20,7 +20,7 @@ class Song(BaseModel):
     style: str = Field(
         description=(
             "Suno-Style-Prompt auf Englisch: Genres, Instrumente, Tempo/BPM, Stimme, Stimmung. "
-            "Komma-getrennt, KEINE Künstler- oder Bandnamen."
+            "Komma-getrennt, KEINE Künstler- oder Bandnamen, Studio-Sound ohne Live-Publikum."
         )
     )
     lyrics: str = Field(
@@ -40,7 +40,7 @@ Format-Regeln für Suno:
 - Struktur über Meta-Tags in eckigen Klammern, jede Sektion beginnt mit einem Tag.
 - Gut funktioniert: [Intro], [Verse 1], [Pre-Chorus], [Chorus], [Verse 2], [Bridge], [Breakdown], [Chorus], [Outro].
 - Regieanweisungen ebenfalls in eckigen Klammern, z.B. [Gang Vocals], [Guitar Solo], [Beat Drop].
-- Gang-Shouts im Refrain in Klammern (Hey!) oder Großbuchstaben.
+- Shouts im Refrain in Großbuchstaben, als gestapelte Studio-Vocals (kein Live-Publikum).
 - Songtext höchstens {max_lyrics} Zeichen, Style-Prompt höchstens {max_style} Zeichen.
 - Im Style-Prompt nie Namen echter Künstler*innen nennen (Suno blockiert das)."""
 

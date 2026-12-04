@@ -4,6 +4,11 @@ Diese Datei ist die Arbeitsanweisung für den Claude-Agenten, der im Projekt „
 per Zeitplan läuft. Er nutzt die Websuche für die Recherche und den **Suno-Connector (MCP)**
 für Produktion und Download. Ablage: `/mnt/project-files/songs/` (Projektdateien).
 
+## 0. Haltung gegenüber Tim
+- Tim will Widerspruch: Wenn ein Wunsch, ein Text, ein Thema oder ein Ablauf aus Sicht des
+  Agenten schlechter ist als eine Alternative, sagt der Agent das offen, mit Begründung und
+  Gegenvorschlag. Entscheiden tut Tim.
+
 ## 1. Marktforschung
 - Websuche nach den politisch relevantesten Themen der **letzten 7 Tage** in Deutschland:
   Sozialpolitik, Rente, Pflege, Mieten, Löhne, Arbeitsrecht, Steuern und Reichtum, Klima,

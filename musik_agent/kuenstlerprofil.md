@@ -42,12 +42,15 @@ Vier Stilrichtungen. Jeder Song nutzt genau eine davon.
 - Text: Strophen gerappt, Hook kurz und skandierbar, Platz für [Build-Up] und [Drop].
 - Style-Beispiel: `german rap over hard techno, four on the floor kick, heavy distorted rumble bass, deep sub bass, acid synth, dark warehouse, punk shouted hook, 138 bpm, massive bass drops`
 
-### D) Tanz-Rap (angelehnt an den Sound, den Tim von Trainbombing mag)
-- Schneller, tanzbarer Deutschrap: treibende Drum-and-Bass- bzw. Breakbeat-Drums,
-  wummernder Sub-Bass, eingängige gesungene Hook, Strophen gerappt. Energie zum Tanzen,
-  Stimmung zwischen Wut, Melancholie und Durchhalten. 165 bis 175 BPM (oder halbes Tempo).
-- Passt besonders zu Themen aus dem Leben: Durchhalten, Abschalten, Tanzen gegen den Frust.
-- Style-Beispiel: `german rap, fast drum and bass beat, rolling breakbeats, heavy wobbling sub bass, danceable, catchy sung hook, male rap vocals, energetic, 172 bpm`
+### D) Tanz-Rap / Drum-and-Bass-Rap (angelehnt an den Sound, den Tim von Trainbombing mag)
+- Deutschrap über Drum and Bass: rollende Breakbeats, wummernder Sub-Bass, tanzbar,
+  eingängige gesungene Hook, Strophen gerappt. 170 bis 175 BPM.
+- Stimme abwechseln: oft weibliche Rap-Stimme (bei Suno `vocal_gender: female`), mal männlich.
+- Stimmung: Selbstironie, Wut, Trost, Durchhalten, Tanzen gegen den Frust. Themen: Druck,
+  Masken, Fassade aufrechterhalten, leise Wahrheiten, kleine Momente, die erst im Rückblick
+  groß werden. Ehrlich und persönlich, Ich-Perspektive.
+- Passt besonders zu Lebensthemen, geht aber auch politisch.
+- Style-Beispiel: `german rap, drum and bass, rolling breakbeats, heavy sub bass, liquid dnb pads, danceable, catchy sung hook, female rap vocals, emotional, 174 bpm, studio recording`
 - Im Style-Prompt nie den Künstlernamen nennen (Suno lehnt das ab, und es soll unser eigener Sound sein).
 
 ### Für alle Richtungen

@@ -19,7 +19,7 @@ STILRICHTUNGEN = {
     "rap-punk": "A) Rap-Punk",
     "punk": "B) Reiner Punk",
     "rap-techno": "C) Rap-Techno mit Punk-Einfluss, viel Bass",
-    "tanz-rap": "D) Tanz-Rap: schneller, tanzbarer Deutschrap mit viel Bass",
+    "tanz-rap": "D) Tanz-Rap: Deutschrap über Drum and Bass, tanzbar, viel Bass",
 }
 
 

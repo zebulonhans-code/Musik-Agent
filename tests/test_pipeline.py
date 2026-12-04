@@ -171,13 +171,13 @@ def test_slugify():
 def test_stil_rotation(tmp_path: Path):
     settings = Settings(model="claude-opus-5-5", songs_dir=tmp_path, suno_backend="manual")
     seen = []
-    for _ in range(3):
+    for _ in range(4):
         server = FakeServer()
         _, runs = pipeline.run(_client(server), settings, profil_path=DEFAULT_PROFILE)
         seen.append(library.read_meta(runs[0].folder)["stilrichtung"])
         prompt = server.requests[2]["body"]["messages"][0]["content"]
         assert "Stilrichtung laut Künstlerprofil" in prompt
-    assert seen == ["rap-punk", "punk", "rap-techno"]
+    assert seen == ["rap-punk", "punk", "rap-techno", "tanz-rap"]
 
 
 def test_release_cover_and_reel(tmp_path: Path):

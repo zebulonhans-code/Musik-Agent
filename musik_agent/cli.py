@@ -93,7 +93,7 @@ def build_parser() -> argparse.ArgumentParser:
     def profil_arg(sp):
         sp.add_argument("--profil", default=str(DEFAULT_PROFILE), help="Künstlerprofil (Markdown)")
         sp.add_argument("--wunsch", help="Zusätzlicher Wunsch für den Text, z.B. 'kürzer, wütender'")
-        sp.add_argument("--stil", default="auto", choices=["auto", "rap-punk", "punk", "rap-techno"],
+        sp.add_argument("--stil", default="auto", choices=["auto", "rap-punk", "punk", "rap-techno", "tanz-rap"],
                         help="Stilrichtung; auto rotiert (Standard)")
 
     sp = sub.add_parser("run", help="Alles: Themen recherchieren, Songs schreiben, für Suno vorbereiten")

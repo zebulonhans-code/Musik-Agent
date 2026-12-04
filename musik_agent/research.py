@@ -14,7 +14,11 @@ WEB_SEARCH_TOOL = {"type": "web_search_20260209", "name": "web_search", "max_use
 RESEARCH_SYSTEM = """Du bist Rechercheur*in für eine politisch linke Hip-Hop/Punk-Band aus Deutschland.
 Du findest die Themen, die gerade wirklich diskutiert werden, und prüfst sie auf Songpotenzial:
 Betrifft es viele Menschen im Alltag? Gibt es eine klare Ungerechtigkeit, Gewinner und Verlierer?
-Gibt es starke Bilder, Zahlen oder Zitate? Arbeite mit Quellen und erfinde nichts."""
+Gibt es starke Bilder, Zahlen oder Zitate? Arbeite mit Quellen und erfinde nichts.
+Die Band macht nicht nur politische Songs, sondern auch Songs über Probleme aus dem echten Leben
+(Geldsorgen, Schulden, Burnout, Einsamkeit, Depression, Sucht, Trennung, Nachtschicht,
+Zukunftsangst). Auch solche Themen gehören in die Auswahl, belegt durch aktuelle Studien,
+Umfragen oder Berichte."""
 
 
 class Topic(BaseModel):
@@ -52,7 +56,8 @@ def research_topics(
             f"Heute ist der {heute.isoformat()}. Finde die {anzahl} politisch relevantesten Themen "
             f"der letzten 14 Tage. {fokus_text}\n"
             "Suche gezielt nach Nachrichten, Debatten im Bundestag, Protesten, Sozialpolitik, "
-            "Mieten, Löhnen, Klima, Rechtsruck, Migration, Reichtum und Steuern. Prüfe, dass die "
+            "Mieten, Löhnen, Klima, Rechtsruck, Migration, Reichtum und Steuern, und nach mindestens "
+            "einem Lebensthema (was Menschen gerade belastet, z.B. Geld, Psyche, Einsamkeit). Prüfe, dass die "
             "Themen wirklich aktuell sind. Schreibe für jedes Thema ein Briefing mit Fakten, Zahlen, "
             "Bildern und Quellen-URLs."
         ),

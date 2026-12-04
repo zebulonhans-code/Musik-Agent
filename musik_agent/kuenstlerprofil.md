@@ -11,6 +11,10 @@ der Agent liest sie bei jedem Lauf neu. Eine eigene Version kannst du mit
 - Nach oben treten, nie nach unten. Wut auf Strukturen und Mächtige, Empathie mit Betroffenen.
 - Konkret statt Parolen: Alltagsbilder, Zahlen, Orte, Szenen aus dem echten Leben.
 - Humor, Ironie und Sarkasmus sind erwünscht.
+- Nicht jeder Song muss politisch sein. Genauso erwünscht: Probleme aus dem echten Leben,
+  z.B. Geldsorgen, Schulden, Burnout, Nachtschicht, Einsamkeit, Depression, Sucht, Trennung,
+  Stress in der Familie, Angst vor der Zukunft. Ehrlich und nah dran, ohne Kitsch und ohne
+  erhobenen Zeigefinger; Hoffnung und Zusammenhalt dürfen vorkommen.
 
 ## Grenzen
 - Keine Aufrufe zu Gewalt gegen Personen, keine Volksverhetzung, nichts Strafbares.
@@ -18,7 +22,7 @@ der Agent liest sie bei jedem Lauf neu. Eine eigene Version kannst du mit
   Konzerne dürfen für ihre öffentlichen Taten kritisiert und verspottet werden.
 
 ## Sound
-Drei Stilrichtungen. Jeder Song nutzt genau eine davon.
+Vier Stilrichtungen. Jeder Song nutzt genau eine davon.
 
 ### A) Rap-Punk
 - Rap-Strophen über harte Drums oder Boom-Bap, Refrains zum Mitschreien mit verzerrten
@@ -37,6 +41,14 @@ Drei Stilrichtungen. Jeder Song nutzt genau eine davon.
   verzerrte Gitarre höchstens als Akzent. 128 bis 145 BPM.
 - Text: Strophen gerappt, Hook kurz und skandierbar, Platz für [Build-Up] und [Drop].
 - Style-Beispiel: `german rap over hard techno, four on the floor kick, heavy distorted rumble bass, deep sub bass, acid synth, dark warehouse, punk shouted hook, 138 bpm, massive bass drops`
+
+### D) Tanz-Rap (angelehnt an den Sound, den Tim von Trainbombing mag)
+- Schneller, tanzbarer Deutschrap: treibende Drum-and-Bass- bzw. Breakbeat-Drums,
+  wummernder Sub-Bass, eingängige gesungene Hook, Strophen gerappt. Energie zum Tanzen,
+  Stimmung zwischen Wut, Melancholie und Durchhalten. 165 bis 175 BPM (oder halbes Tempo).
+- Passt besonders zu Themen aus dem Leben: Durchhalten, Abschalten, Tanzen gegen den Frust.
+- Style-Beispiel: `german rap, fast drum and bass beat, rolling breakbeats, heavy wobbling sub bass, danceable, catchy sung hook, male rap vocals, energetic, 172 bpm`
+- Im Style-Prompt nie den Künstlernamen nennen (Suno lehnt das ab, und es soll unser eigener Sound sein).
 
 ### Für alle Richtungen
 - Reiner Studio-Sound: kein Live-Publikum, kein Jubel, keine Crowd-Geräusche.

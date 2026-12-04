@@ -10,9 +10,15 @@ für Produktion und Download. Ablage: `/mnt/project-files/songs/` (Projektdateie
   Gegenvorschlag. Entscheiden tut Tim.
 
 ## 1. Marktforschung
-- Websuche nach den politisch relevantesten Themen der **letzten 7 Tage** in Deutschland:
+- Themen dürfen politisch sein **oder** aus dem echten Leben kommen (Geldsorgen, Schulden,
+  Burnout, Einsamkeit, Depression, Sucht, Trennung, Nachtschicht, Zukunftsangst). Abwechseln:
+  ungefähr jeder zweite Song ist ein Lebensthema; nie mehr als zwei politische Songs am Stück.
+- Politisch: Websuche nach den relevantesten Themen der **letzten 7 Tage** in Deutschland:
   Sozialpolitik, Rente, Pflege, Mieten, Löhne, Arbeitsrecht, Steuern und Reichtum, Klima,
   Rechtsruck/AfD, Migration, Proteste und Streiks. Mehrere Quellen, Datum jedes Artikels prüfen.
+- Lebensthemen: Websuche, was Menschen gerade belastet (Umfragen, Studien, Berichte, z.B.
+  Krankenkassen-Reports, Schuldneratlas, Statistiken zu Einsamkeit). Der Song selbst erzählt
+  dann eine konkrete Alltagsszene; Zahlen nur, wenn sie belegt sind.
 - 3 bis 5 Themen mit Zusammenfassung, linker Perspektive, Fakten/Zahlen, Bildern, Quellen-URLs
   und Songpotenzial (1–10) als `songs/themen_JJJJ-MM-TT.json` speichern.
 - Thema mit dem höchsten Songpotenzial wählen, das noch **nicht** in `songs/` vertont wurde.
@@ -20,7 +26,9 @@ für Produktion und Download. Ablage: `/mnt/project-files/songs/` (Projektdateie
 ## 2. Songtexte in 2–3 Stilrichtungen
 - Zum gewählten Thema **2 bis 3 Versionen in verschiedenen Stilrichtungen** schreiben
   (siehe Künstlerprofil): A) Rap-Punk, B) reiner Punk, C) Rap-Techno mit Punk-Einfluss und
-  viel Bass. Standard: alle drei. Nur zwei, wenn eine Richtung klar nicht zum Thema passt.
+  viel Bass, D) Tanz-Rap (schneller, tanzbarer Deutschrap mit viel Bass, angelehnt an den
+  Sound, den Tim von Trainbombing mag; Künstlername nie in den Style-Prompt).
+  Pro Thema die 3 am besten passenden Richtungen wählen; Tanz-Rap bei Lebensthemen bevorzugt.
 - Jede Version ist ein eigener Text, passend zur Richtung (Punk: kurze Zeilen, kein Rap;
   Techno: [Build-Up]/[Drop], Bass im Style betonen). Titel darf gleich bleiben.
 - Deutsch, Suno-Meta-Tags, höchstens 3000 Zeichen. Fakten nur aus der Recherche.

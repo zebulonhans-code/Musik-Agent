@@ -51,9 +51,13 @@ für Produktion und Download. Ablage: `/mnt/project-files/songs/` (Projektdateie
 - Freigegebenen Clip mit `audio-download` als **WAV** (für DistroKid) laden (`confirm: true`,
   Tim hat mit der Freigabe zugestimmt; unter 3 Download-Credits Bescheid geben). MP3 lokal
   per ffmpeg aus der WAV erzeugen.
-- **Cover:** `image-create` (Modell `image-4`, 1:1), Motiv passend zum Song, Punk/Collage-Ästhetik,
-  ohne Text und ohne echte Personen. Sunos Bild-Server ist aus dieser Umgebung gesperrt: Tim die beiden `suno_url`-Links schicken, er speichert das bessere und lädt es im Thread hoch (mit verbundenem Chrome stattdessen dort laden). Das Bild dann mit `musik-agent release` auf
-  3000×3000 bringen, Titel und Künstlername aufdrucken, dazu `instagram_reel.mp4`
+- **Cover (selbst gestaltet, nicht von Suno):** Der Agent zeichnet das Cover selbst als SVG
+  (1000×1000): ein Motiv, das direkt das Thema des Songs zeigt (z.B. Sektglas über Stempelkarten
+  bei Erbschaftsteuer), Punk-/Zine-Ästhetik (Papierton, Rot/Schwarz, Halbtonraster,
+  Klebeband, raue Kanten per SVG-Filter), **Songtitel und Bandname gut lesbar drauf**,
+  keine echten Personen. Rendern mit `node tools/render_svg.js cover.svg cover.png 3000`,
+  als `cover_3000.jpg` speichern, Vorschau ansehen und Text-Überlauf korrigieren.
+  `cover.svg` mit ablegen. Dazu `instagram_reel.mp4` mit `release.make_reel`
   (1080×1920, 30 s ab dem ersten Refrain).
 - **Social-Caption** (`instagram_caption.txt`, gilt für Facebook und Instagram): 2–4 Zeilen Haltung zum Thema, eine
   Textzeile aus dem Refrain, Hinweis „KI-unterstützt produziert“, 10–15 passende Hashtags

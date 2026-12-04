@@ -68,6 +68,7 @@ def make_reel(cover: Path, audio: Path, dest: Path, start_s: float = 30.0, dauer
             "ffmpeg", "-y", "-loglevel", "error",
             "-loop", "1", "-framerate", "30", "-i", str(frame),
             "-ss", str(start_s), "-t", str(dauer_s), "-i", str(audio),
+            "-map", "0:v", "-map", "1:a",
             "-af", f"afade=t=in:d=1,afade=t=out:st={fade_out}:d=2",
             "-c:v", "libx264", "-tune", "stillimage", "-pix_fmt", "yuv420p", "-r", "30",
             "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart",

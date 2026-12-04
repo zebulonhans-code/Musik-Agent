@@ -15,6 +15,13 @@ MAX_LYRICS_CHARS = 3000
 MAX_STYLE_CHARS = 900
 
 
+STILRICHTUNGEN = {
+    "rap-punk": "A) Rap-Punk",
+    "punk": "B) Reiner Punk",
+    "rap-techno": "C) Rap-Techno mit Punk-Einfluss, viel Bass",
+}
+
+
 class Song(BaseModel):
     titel: str = Field(description="Songtitel, kurz und einprägsam")
     style: str = Field(
@@ -56,6 +63,7 @@ def write_song(
     topic: Topic,
     profil: str,
     wunsch: str | None = None,
+    stil: str = "rap-punk",
 ) -> Song:
     system = (
         LYRICS_SYSTEM.format(max_lyrics=MAX_LYRICS_CHARS, max_style=MAX_STYLE_CHARS)
@@ -69,6 +77,7 @@ def write_song(
         f"Worum es geht: {topic.zusammenfassung}\n\n"
         f"Linke Perspektive: {topic.linke_perspektive}\n\n"
         f"Fakten:\n{fakten}\n\nBilder:\n{bilder}\n\n"
+        + f"Stilrichtung laut Künstlerprofil: {STILRICHTUNGEN[stil]}\n\n"
         + (f"Zusätzlicher Wunsch: {wunsch}\n\n" if wunsch else "")
         + "Schreibe den Song."
     )
@@ -177,9 +186,10 @@ def write_checked_song(
     topic: Topic,
     profil: str,
     wunsch: str | None = None,
+    stil: str = "rap-punk",
 ) -> tuple[Song, list[Review]]:
     """Schreiben → Analyse → ggf. überarbeiten, bis der Text besteht (max. 2 Runden)."""
-    song = write_song(client, model=model, topic=topic, profil=profil, wunsch=wunsch)
+    song = write_song(client, model=model, topic=topic, profil=profil, wunsch=wunsch, stil=stil)
     reviews = [review_song(client, model=model, song=song, topic=topic, profil=profil)]
     while not reviews[-1].bestanden and len(reviews) <= MAX_REVISIONS:
         song = revise_song(client, model=model, song=song, review=reviews[-1], profil=profil)

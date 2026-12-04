@@ -59,6 +59,16 @@ Pro Song entsteht ein Ordner:
 | `meta.json` | Thema, Fakten, Quellen, Modell, Status, Audiodateien |
 | `*_v1.mp3` ... | Audio, sobald vorhanden |
 
+### Stilrichtungen
+
+Der Agent wechselt zwischen drei Stilrichtungen (`--stil auto`, Standard, rotiert):
+
+| `--stil` | Sound |
+|---|---|
+| `rap-punk` | Rap-Strophen, Punk-Refrain mit verzerrten Gitarren |
+| `punk` | Reiner Punk, schnell, geschriene Vocals, kein Rap |
+| `rap-techno` | Rap über harten Techno, Punk-Shouts im Hook, viel Bass |
+
 ### Sound und Haltung anpassen
 
 Alles Inhaltliche steht in [`musik_agent/kuenstlerprofil.md`](musik_agent/kuenstlerprofil.md):

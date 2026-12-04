@@ -23,10 +23,13 @@ def slugify(text: str) -> str:
     return re.sub(r"[^a-zA-Z0-9]+", "-", text).strip("-").lower()[:60] or "song"
 
 
-def save_song(songs_dir: Path, song: Song, topic: Topic, model: str) -> Path:
+def save_song(songs_dir: Path, song: Song, topic: Topic, model: str, stil: str | None = None) -> Path:
     now = datetime.now()
-    folder = songs_dir / f"{now:%Y-%m-%d_%H%M}_{slugify(song.titel)}"
-    folder.mkdir(parents=True, exist_ok=False)
+    base = f"{now:%Y-%m-%d_%H%M}_{slugify(song.titel)}"
+    folder, n = songs_dir / base, 2
+    while folder.exists():
+        folder, n = songs_dir / f"{base}-{n}", n + 1
+    folder.mkdir(parents=True)
 
     (folder / "lyrics.txt").write_text(song.lyrics + "\n", encoding="utf-8")
     (folder / "style.txt").write_text(song.style + "\n", encoding="utf-8")
@@ -34,6 +37,7 @@ def save_song(songs_dir: Path, song: Song, topic: Topic, model: str) -> Path:
         "titel": song.titel,
         "idee": song.idee,
         "style": song.style,
+        "stilrichtung": stil,
         "thema": topic.model_dump(),
         "modell": model,
         "erstellt": now.isoformat(timespec="seconds"),

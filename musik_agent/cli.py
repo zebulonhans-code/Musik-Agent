@@ -32,7 +32,8 @@ def cmd_song(args, settings: Settings) -> None:
     if not 0 <= idx < len(report.themen):
         sys.exit(f"Thema Nr. {args.nr} gibt es nicht (1 bis {len(report.themen)}).")
     runs = pipeline.make_songs(
-        _client(), settings, [report.themen[idx]], profil_path=Path(args.profil), wunsch=args.wunsch
+        _client(), settings, [report.themen[idx]], profil_path=Path(args.profil), wunsch=args.wunsch,
+        stil=args.stil,
     )
     _print_runs(runs, settings)
 
@@ -46,6 +47,7 @@ def cmd_run(args, settings: Settings) -> None:
         fokus=args.fokus,
         profil_path=Path(args.profil),
         wunsch=args.wunsch,
+        stil=args.stil,
     )
     print("Themen:")
     for i, t in enumerate(report.themen, 1):
@@ -79,7 +81,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     def profil_arg(sp):
         sp.add_argument("--profil", default=str(DEFAULT_PROFILE), help="Künstlerprofil (Markdown)")
-        sp.add_argument("--wunsch", help="Zusätzlicher Wunsch für den Text, z.B. 'mehr Punk, kürzer'")
+        sp.add_argument("--wunsch", help="Zusätzlicher Wunsch für den Text, z.B. 'kürzer, wütender'")
+        sp.add_argument("--stil", default="auto", choices=["auto", "rap-punk", "punk", "rap-techno"],
+                        help="Stilrichtung; auto rotiert (Standard)")
 
     sp = sub.add_parser("run", help="Alles: Themen recherchieren, Songs schreiben, für Suno vorbereiten")
     sp.add_argument("--anzahl", type=int, default=5, help="Wie viele Themen recherchieren")

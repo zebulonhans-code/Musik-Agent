@@ -51,6 +51,9 @@ für Produktion und Download. Ablage: `/mnt/project-files/songs/` (Projektdateie
   (anhören kostet nichts).
 - Dann eine Entscheidungskarte: „Welche Version soll veröffentlicht werden?“ mit einer Option
   pro Kandidat und „Keine davon“. Ohne Antwort passiert nichts weiter.
+- **Veröffentlichungsrhythmus:** Facebook/Instagram darf täglich. Bei DistroKid höchstens
+  **2 Releases pro Kalenderwoche** (zählen über `meta.json` → `distrokid_eingereicht`), nur die
+  stärksten Songs. Ist das Wochenlimit erreicht, nur Social Media anbieten und das dazusagen.
 
 ## 5. Nach Freigabe: Release-Paket
 - Freigegebenen Clip mit `audio-download` als **WAV** (für DistroKid) laden (`confirm: true`,

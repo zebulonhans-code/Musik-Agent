@@ -85,3 +85,33 @@ def write_release_files(folder: Path, *, caption: str, distrokid: dict) -> None:
     (folder / "distrokid.json").write_text(
         json.dumps(distrokid, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
+
+
+def cover_svg(bild: Path, zeile1: str, zeile2: str, band: str) -> str:
+    """SVG-Vorlage: KI-Motiv + Titel unten (2 Zeilen) + Bandname auf Klebestreifen oben rechts.
+
+    Rendern mit `node tools/render_svg.js cover.svg cover.png 3000` (Schrift: Inter Display Black).
+    """
+    import base64
+    import html as _h
+
+    mime = "image/png" if bild.suffix.lower() == ".png" else "image/jpeg"
+    b64 = base64.b64encode(bild.read_bytes()).decode()
+    z1, z2, bd = (_h.escape(x.upper()) for x in (zeile1, zeile2, band))
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+<defs>
+ <filter id="stamp"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="4" result="n"/>
+  <feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.9 1.3" result="m"/>
+  <feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+ <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="9" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="6"/></filter>
+ <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.75"/></linearGradient>
+</defs>
+<image href="data:{mime};base64,{b64}" x="0" y="0" width="1000" height="1000" preserveAspectRatio="xMidYMid slice"/>
+<rect x="0" y="760" width="1000" height="240" fill="url(#fade)"/>
+<g transform="translate(560,40) rotate(3)" filter="url(#rough)"><rect width="410" height="78" fill="#efe9dc"/></g>
+<text x="765" y="98" transform="rotate(3 765 80)" text-anchor="middle" font-family="Inter Display" font-weight="900" font-size="52" letter-spacing="4" fill="#111" filter="url(#stamp)" textLength="370" lengthAdjust="spacingAndGlyphs">{bd}</text>
+<g filter="url(#stamp)">
+ <text x="44" y="880" font-family="Inter Display" font-weight="900" font-size="150" letter-spacing="-3" fill="#efe9dc" textLength="912" lengthAdjust="spacingAndGlyphs">{z1}</text>
+ <text x="44" y="962" font-family="Inter Display" font-weight="900" font-size="88" fill="#d0112b" textLength="912" lengthAdjust="spacingAndGlyphs">{z2}</text>
+</g>
+</svg>"""

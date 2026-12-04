@@ -64,7 +64,7 @@ für Produktion und Download. Ablage: `/mnt/project-files/songs/` (Projektdateie
   (Gemini „Nano Banana 2“, 4K, Key aus `/mnt/project-files/agent/gemini.env`). Ergebnis ansehen;
   passt es nicht zum Thema oder enthält es Schrift/Gesichter, einmal mit geschärftem Prompt neu.
   Dann `release.make_cover` (3000×3000, Songtitel + Bandname „Die Kiputten“ exakt gesetzt),
-  Vorschau prüfen. Ohne Key: Motiv per Suno `image-create`, Tim schickt das Bild.
+  Vorschau prüfen. Solange Gemini mit Fehler 429 (keine Abrechnung) antwortet: **Tim erstellt das Motiv selbst.** Der Agent schickt ihm dazu einen fertigen Bild-Prompt (Englisch, ohne Text im Bild, quadratisch) und wartet, bis Tim das Bild im Thread hochlädt; dann Typo, Cover und Reel wie oben.
   Dazu `instagram_reel.mp4` mit `release.make_reel` (1080×1920, 30 s ab dem ersten Refrain).
 - **Social-Caption** (`instagram_caption.txt`, gilt für Facebook und Instagram): 2–4 Zeilen Haltung zum Thema, eine
   Textzeile aus dem Refrain, Hinweis „KI-unterstützt produziert“, 10–15 passende Hashtags

@@ -62,6 +62,17 @@ def cmd_audio(args, settings: Settings) -> None:
     print(f"Hinzugefügt: {', '.join(added)}\nAnhören: {index.resolve()}")
 
 
+def cmd_release(args, settings: Settings) -> None:
+    from . import release
+
+    folder = Path(args.ordner)
+    meta = library.read_meta(folder)
+    cover = release.make_cover(Path(args.bild), folder / "cover_3000.jpg", meta["titel"], args.kuenstler)
+    audio = folder / args.audio if args.audio else folder / meta["audio"][0]
+    reel = release.make_reel(cover, audio, folder / "instagram_reel.mp4", start_s=args.start)
+    print(f"Cover: {cover}\nReel: {reel}")
+
+
 def cmd_index(args, settings: Settings) -> None:
     print(library.build_index(settings.songs_dir).resolve())
 
@@ -107,6 +118,14 @@ def build_parser() -> argparse.ArgumentParser:
     sp.add_argument("ordner", help="Songordner unter songs/")
     sp.add_argument("dateien", nargs="+", help="Audiodateien")
     sp.set_defaults(func=cmd_audio)
+
+    sp = sub.add_parser("release", help="Cover (3000×3000) und Instagram-Reel für einen Song bauen")
+    sp.add_argument("ordner", help="Songordner")
+    sp.add_argument("bild", help="Coverbild (z.B. von Suno), wird zugeschnitten und skaliert")
+    sp.add_argument("--audio", help="Audiodatei im Ordner (Standard: erste)")
+    sp.add_argument("--kuenstler", help="Künstlername fürs Cover")
+    sp.add_argument("--start", type=float, default=30.0, help="Start des Reel-Ausschnitts in Sekunden")
+    sp.set_defaults(func=cmd_release)
 
     sp = sub.add_parser("index", help="songs/index.html neu bauen")
     sp.set_defaults(func=cmd_index)

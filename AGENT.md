@@ -12,44 +12,63 @@ für Produktion und Download. Ablage: `/mnt/project-files/songs/` (Projektdateie
   und Songpotenzial (1–10) als `songs/themen_JJJJ-MM-TT.json` speichern.
 - Thema mit dem höchsten Songpotenzial wählen, das noch **nicht** in `songs/` vertont wurde.
 
-## 2. Songtext
-- **Stilrichtung wählen** (siehe Künstlerprofil): A) Rap-Punk, B) reiner Punk,
-  C) Rap-Techno mit Punk-Einfluss und viel Bass. Rotieren: die Richtung nehmen, die in den
-  letzten Läufen am seltensten dran war (`stilrichtung` in den `meta.json` der letzten Songs),
-  außer das Thema passt eindeutig besser zu einer anderen. Wahl in `meta.json` speichern.
-- Nach `musik_agent/kuenstlerprofil.md` (Haltung, Grenzen, Sound, Sprache).
-- Deutsch, Suno-Meta-Tags (`[Intro]`, `[Verse 1]`, `[Pre-Chorus]`, `[Chorus]`, `[Bridge]`,
-  `[Breakdown]`, `[Outro]`), höchstens 3000 Zeichen, Refrain mit kurzer, schreibbarer Hook.
-- Fakten nur aus der Recherche. Keine Gewaltaufrufe, keine unbelegten Behauptungen über Personen.
-- Text und Style-Prompt passend zur Stilrichtung (Punk: kurze Zeilen, kein Rap; Techno: [Build-Up]/[Drop], Bass im Style betonen).
+## 2. Songtexte in 2–3 Stilrichtungen
+- Zum gewählten Thema **2 bis 3 Versionen in verschiedenen Stilrichtungen** schreiben
+  (siehe Künstlerprofil): A) Rap-Punk, B) reiner Punk, C) Rap-Techno mit Punk-Einfluss und
+  viel Bass. Standard: alle drei. Nur zwei, wenn eine Richtung klar nicht zum Thema passt.
+- Jede Version ist ein eigener Text, passend zur Richtung (Punk: kurze Zeilen, kein Rap;
+  Techno: [Build-Up]/[Drop], Bass im Style betonen). Titel darf gleich bleiben.
+- Deutsch, Suno-Meta-Tags, höchstens 3000 Zeichen. Fakten nur aus der Recherche.
+  Keine Gewaltaufrufe, keine unbelegten Behauptungen über Personen.
 - Style-Prompt auf Englisch, ohne Künstlernamen, Studio-Sound ohne Live-Publikum.
 
-## 2b. Textanalyse (Pflicht, vor jedem Suno-Aufruf)
-- Den Text Zeile für Zeile wie ein strenges Lektorat prüfen und je 1–10 bewerten:
+## 2b. Textanalyse (Pflicht, für jede Version vor Suno)
+- Zeile für Zeile wie ein strenges Lektorat prüfen und je 1–10 bewerten:
   **Sinn** (jedes Bild bedeutet etwas, roter Faden, keine Zeile nur für den Reim, keine schiefen
-  Metaphern, keine Widersprüche), **Sprache** (Grammatik, natürliches Deutsch),
-  **Fakten** (nur, was die Recherche belegt), **Reim/Flow** (Silben, Rapbarkeit),
-  **Hook** (bleibt hängen, trägt die Aussage), **Profil** (Haltung, Grenzen und gewählte Stilrichtung eingehalten).
-- Jede Problemzeile mit Erklärung und besserem Vorschlag notieren.
-- Bestanden: Gesamt ≥ 8 und Sinn, Sprache, Fakten, Profil jeweils ≥ 7.
-- Nicht bestanden: Text überarbeiten und erneut prüfen, höchstens 2 Runden. Besteht er dann
-  immer noch nicht, **nicht** zu Suno schicken (keine Credits verbrauchen), sondern Tim den Text
-  mit der Analyse zeigen.
-- Ergebnis aller Runden als `textanalyse.md` in den Songordner, Kurzfassung in `meta.json`.
+  Metaphern, keine Widersprüche), **Sprache**, **Fakten** (nur Belegtes), **Reim/Flow**,
+  **Hook**, **Profil** (Haltung, Grenzen, Stilrichtung).
+- Bestanden: Gesamt ≥ 8 und Sinn, Sprache, Fakten, Profil jeweils ≥ 7. Sonst überarbeiten und
+  neu prüfen, höchstens 2 Runden. Besteht eine Version nicht, wird sie nicht produziert.
+- Ergebnis als `textanalyse.md` im Ordner der Version.
 
-## 3. Produktion bei Suno
-- `audio-create` im Custom-Modus (title, style, lyrics, negative_style), neuer idempotency_key
-  pro Song, Standardmodell des Plans. Ein Aufruf = 2 Versionen.
-- `audio-wait` mit beiden IDs bis `complete`.
+## 3. Produktion bei Suno (ohne Download)
+- Pro bestandener Version ein `audio-create` (Custom-Modus, neuer idempotency_key) → je 2 Clips.
+- `audio-wait` bis `complete`. Pro Version die beiden Clips mit `audio-listen` vergleichen
+  (Vocals verständlich, Hook stark, Mix sauber, passt zur Stilrichtung, bei C genug Bass,
+  kein Live-Publikum) und den besseren als Kandidaten nehmen.
+- **Noch nichts herunterladen.** Downloads kosten Credits und sind nur für freigegebene Songs da.
+- Ablage pro Version: `songs/JJJJ-MM-TT_<slug>_<stil>/` mit `lyrics.txt`, `style.txt`,
+  `textanalyse.md`, `meta.json` (stilrichtung, Thema, Quellen, Clip-IDs, gewählter Clip,
+  status: `wartet_auf_freigabe`).
 
-## 4. Download und Ablage
-- Beide Versionen mit `audio-listen` vergleichen (Vocals verständlich? Hook stark? Mix sauber?
-  Kein Live-Publikum?) und nur die **bessere** mit `audio-download` (`confirm: true`) als MP3 laden.
-  Ein Download kostet einen Suno-Download-Credit; sind weniger als 3 übrig, nicht laden und Bescheid geben.
-- Ordner `songs/JJJJ-MM-TT_<titel-slug>/` mit `lyrics.txt`, `style.txt`, `meta.json`
-  (Thema, Quellen, Suno-Links, Clip-IDs), `<slug>_v1.mp3` (die gewählte Version; die andere bleibt per Suno-Link anhörbar).
-- `songs/index.html` neu bauen (`musik_agent.library.build_index`).
+## 4. Freigabe durch Tim
+- Kurze Nachricht: Thema und warum, pro Kandidat Stilrichtung, Analysepunkte und Suno-Link
+  (anhören kostet nichts).
+- Dann eine Entscheidungskarte: „Welche Version soll veröffentlicht werden?“ mit einer Option
+  pro Kandidat und „Keine davon“. Ohne Antwort passiert nichts weiter.
 
-## 5. Bericht
-- Kurze Nachricht an Tim: Thema und warum, Ergebnis der Textanalyse (Punkte, was verbessert wurde), Titel, beide Suno-Links, welche Version geladen wurde und warum, MP3 angehängt,
-  verbleibende Credits.
+## 5. Nach Freigabe: Release-Paket
+- Freigegebenen Clip mit `audio-download` als **WAV** (für DistroKid) laden (`confirm: true`,
+  Tim hat mit der Freigabe zugestimmt; unter 3 Download-Credits Bescheid geben). MP3 lokal
+  per ffmpeg aus der WAV erzeugen.
+- **Cover:** `image-create` (Modell `image-4`, 1:1), Motiv passend zum Song, Punk/Collage-Ästhetik,
+  ohne Text und ohne echte Personen. Das bessere Bild wählen, mit `musik-agent release` auf
+  3000×3000 bringen, Titel und Künstlername aufdrucken, dazu `instagram_reel.mp4`
+  (1080×1920, 30 s ab dem ersten Refrain).
+- **Instagram-Caption** (`instagram_caption.txt`): 2–4 Zeilen Haltung zum Thema, eine
+  Textzeile aus dem Refrain, Hinweis „KI-unterstützt produziert“, 10–15 passende Hashtags
+  (Genre, Thema, Szene, Deutsch), z.B. #deutschrap #punk #politischerrap #pflegenotstand.
+- **DistroKid-Daten** (`distrokid.json`): Künstlername, Titel, Genre/Subgenre, Sprache Deutsch,
+  Songwriter, Explicit ja/nein, Releasedatum (frühestens 7 Tage später), KI-Angaben
+  (Text: KI-unterstützt, Musik/Gesang: KI-generiert mit Suno), Cover- und Audio-Dateiname.
+- Paket in den Projektdateien ablegen und Tim mit Vorschau schicken.
+
+## 6. Veröffentlichung (nur nach ausdrücklichem OK pro Song)
+- Zweite Entscheidungskarte: „Jetzt auf Instagram posten und bei DistroKid einreichen?“
+- Erst nach „Ja“: über Claude in Chrome in Tims eingeloggtem Browser das Reel mit Caption auf
+  Instagram posten und den Release bei DistroKid mit den Paketdaten ausfüllen und absenden.
+  Ist kein Browser verbunden: Tim sagen, dass das Paket bereitliegt, und es nicht anders versuchen.
+- Passwörter, Zahlungsdaten und Zwei-Faktor-Codes gibt Tim selbst ein, nie der Agent.
+
+## 7. Bericht
+- Jede Nachricht an Tim kurz: was passiert ist, was er tun soll, Links und Dateien.

@@ -178,3 +178,24 @@ def test_stil_rotation(tmp_path: Path):
         prompt = server.requests[2]["body"]["messages"][0]["content"]
         assert "Stilrichtung laut Künstlerprofil" in prompt
     assert seen == ["rap-punk", "punk", "rap-techno"]
+
+
+def test_release_cover_and_reel(tmp_path: Path):
+    import shutil as _sh
+    import subprocess
+
+    from PIL import Image
+
+    from musik_agent import release
+
+    src = tmp_path / "bild.png"
+    Image.new("RGB", (2048, 2048), (200, 30, 30)).save(src)
+    cover = release.make_cover(src, tmp_path / "cover.jpg", "Ein sehr langer Songtitel zum Testen", "Band")
+    assert Image.open(cover).size == (3000, 3000)
+    if not _sh.which("ffmpeg"):
+        pytest.skip("ffmpeg fehlt")
+    audio = tmp_path / "ton.mp3"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "sine=d=40",
+                    str(audio)], check=True)
+    reel = release.make_reel(cover, audio, tmp_path / "reel.mp4", start_s=5, dauer_s=10)
+    assert reel.stat().st_size > 0

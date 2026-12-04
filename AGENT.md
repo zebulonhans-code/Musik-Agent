@@ -75,15 +75,16 @@ für Produktion und Download. Ablage: `/mnt/project-files/songs/` (Projektdateie
   (Text: KI-unterstützt, Musik/Gesang: KI-generiert mit Suno), Cover- und Audio-Dateiname.
 - Paket in den Projektdateien ablegen und Tim mit Vorschau schicken.
 
-## 6. Veröffentlichung (nur nach ausdrücklichem OK pro Song)
-- Zweite Entscheidungskarte: „Jetzt auf Facebook/Instagram posten und bei DistroKid einreichen?“
-- Erst nach „Ja“, über Claude in Chrome in Tims eingeloggtem Browser:
-  - **Facebook → Instagram:** In der Meta Business Suite (business.facebook.com) ein Reel für
-    die Facebook-Seite anlegen, Video und Caption einfügen, bei „Veröffentlichen auf“ zusätzlich
-    das verknüpfte Instagram-Konto anhaken, dann posten. Ein Beitrag, beide Plattformen.
-  - **DistroKid:** Release mit den Paketdaten ausfüllen und absenden.
-  Ist kein Browser verbunden: Tim sagen, dass das Paket bereitliegt, und es nicht anders versuchen.
-- Passwörter, Zahlungsdaten und Zwei-Faktor-Codes gibt Tim selbst ein, nie der Agent.
+## 6. Veröffentlichung (Tim postet vom Handy, nur nach seinem OK)
+- Tim hat keinen Computer, und Facebook/DistroKid sind aus dieser Umgebung nicht erreichbar.
+  Der Agent veröffentlicht deshalb nicht selbst, sondern schickt ein **Posting-Paket**:
+  `reel.mp4`, `cover_3000.jpg`, Caption als Codeblock zum Kopieren, DistroKid-Felder.
+- **Facebook + Instagram:** Tim postet in der App „Meta Business Suite“ ein Reel auf der
+  Facebook-Seite und hakt Instagram mit an (ein Beitrag, beide Plattformen).
+- **DistroKid** (höchstens 2 pro Woche): Tim lädt im Handy-Browser auf distrokid.com hoch, mit
+  den Feldern aus `distrokid.json`. Audio möglichst als WAV über Suno laden (1 Download-Credit).
+- Sollte später ein Computer mit Claude in Chrome verbunden sein, kann der Agent nach Tims OK
+  selbst posten und hochladen.
 
 ## 7. Bericht
 - Jede Nachricht an Tim kurz: was passiert ist, was er tun soll, Links und Dateien.

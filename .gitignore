@@ -9,3 +9,7 @@ __pycache__/
 
 # Erzeugte Songs (Audio ist groß und gehört nicht ins Repo)
 songs/
+
+# API-Keys
+*.env
+gemini.env

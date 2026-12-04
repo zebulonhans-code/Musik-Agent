@@ -25,12 +25,13 @@ für Produktion und Download. Ablage: `/mnt/project-files/songs/` (Projektdateie
 - `audio-wait` mit beiden IDs bis `complete`.
 
 ## 4. Download und Ablage
-- Beide Versionen mit `audio-download` (`confirm: true`) als MP3 laden. Jeder Download kostet
-  einen Suno-Download-Credit; sind weniger als 4 übrig, nicht laden und Bescheid geben.
+- Beide Versionen mit `audio-listen` vergleichen (Vocals verständlich? Hook stark? Mix sauber?
+  Kein Live-Publikum?) und nur die **bessere** mit `audio-download` (`confirm: true`) als MP3 laden.
+  Ein Download kostet einen Suno-Download-Credit; sind weniger als 3 übrig, nicht laden und Bescheid geben.
 - Ordner `songs/JJJJ-MM-TT_<titel-slug>/` mit `lyrics.txt`, `style.txt`, `meta.json`
-  (Thema, Quellen, Suno-Links, Clip-IDs), `<slug>_v1.mp3`, `<slug>_v2.mp3`.
+  (Thema, Quellen, Suno-Links, Clip-IDs), `<slug>_v1.mp3` (die gewählte Version; die andere bleibt per Suno-Link anhörbar).
 - `songs/index.html` neu bauen (`musik_agent.library.build_index`).
 
 ## 5. Bericht
-- Kurze Nachricht an Tim: Thema und warum, Titel, beide Suno-Links, MP3s angehängt,
+- Kurze Nachricht an Tim: Thema und warum, Titel, beide Suno-Links, welche Version geladen wurde und warum, MP3 angehängt,
   verbleibende Credits.

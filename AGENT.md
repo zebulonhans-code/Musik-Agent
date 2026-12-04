@@ -19,6 +19,19 @@ für Produktion und Download. Ablage: `/mnt/project-files/songs/` (Projektdateie
 - Fakten nur aus der Recherche. Keine Gewaltaufrufe, keine unbelegten Behauptungen über Personen.
 - Style-Prompt auf Englisch, ohne Künstlernamen, Studio-Sound ohne Live-Publikum.
 
+## 2b. Textanalyse (Pflicht, vor jedem Suno-Aufruf)
+- Den Text Zeile für Zeile wie ein strenges Lektorat prüfen und je 1–10 bewerten:
+  **Sinn** (jedes Bild bedeutet etwas, roter Faden, keine Zeile nur für den Reim, keine schiefen
+  Metaphern, keine Widersprüche), **Sprache** (Grammatik, natürliches Deutsch),
+  **Fakten** (nur, was die Recherche belegt), **Reim/Flow** (Silben, Rapbarkeit),
+  **Hook** (bleibt hängen, trägt die Aussage), **Profil** (Haltung und Grenzen eingehalten).
+- Jede Problemzeile mit Erklärung und besserem Vorschlag notieren.
+- Bestanden: Gesamt ≥ 8 und Sinn, Sprache, Fakten, Profil jeweils ≥ 7.
+- Nicht bestanden: Text überarbeiten und erneut prüfen, höchstens 2 Runden. Besteht er dann
+  immer noch nicht, **nicht** zu Suno schicken (keine Credits verbrauchen), sondern Tim den Text
+  mit der Analyse zeigen.
+- Ergebnis aller Runden als `textanalyse.md` in den Songordner, Kurzfassung in `meta.json`.
+
 ## 3. Produktion bei Suno
 - `audio-create` im Custom-Modus (title, style, lyrics, negative_style), neuer idempotency_key
   pro Song, Standardmodell des Plans. Ein Aufruf = 2 Versionen.
@@ -33,5 +46,5 @@ für Produktion und Download. Ablage: `/mnt/project-files/songs/` (Projektdateie
 - `songs/index.html` neu bauen (`musik_agent.library.build_index`).
 
 ## 5. Bericht
-- Kurze Nachricht an Tim: Thema und warum, Titel, beide Suno-Links, welche Version geladen wurde und warum, MP3 angehängt,
+- Kurze Nachricht an Tim: Thema und warum, Ergebnis der Textanalyse (Punkte, was verbessert wurde), Titel, beide Suno-Links, welche Version geladen wurde und warum, MP3 angehängt,
   verbleibende Credits.

@@ -58,10 +58,18 @@ def _msg(content, stop_reason="end_turn"):
     }
 
 
+def _review(score):
+    return {"sinn": score, "sprache": score, "fakten": score, "reim_flow": score, "hook": score,
+            "profil": score, "gesamt": score, "fazit": "ok",
+            "probleme": [] if score >= 8 else [{"zeile": "Zeile eins", "kategorie": "sinn",
+                         "erklaerung": "leer", "vorschlag": "besser"}]}
+
+
 class FakeServer:
-    def __init__(self, refuse=False):
+    def __init__(self, refuse=False, review_scores=(9,)):
         self.requests: list[dict] = []
         self.refuse = refuse
+        self.review_scores = list(review_scores)
 
     def __call__(self, request: httpx2.Request) -> httpx2.Response:
         body = json.loads(request.content)
@@ -73,7 +81,12 @@ class FakeServer:
             assert body["tools"][0]["type"] == "web_search_20260209"
             return httpx2.Response(200, json=_msg([{"type": "text", "text": "Briefing ..."}]))
         props = fmt["schema"]["properties"]
-        payload = TOPICS if "themen" in props else SONG
+        if "themen" in props:
+            payload = TOPICS
+        elif "gesamt" in props:
+            payload = _review(self.review_scores.pop(0))
+        else:
+            payload = SONG
         return httpx2.Response(200, json=_msg([{"type": "text", "text": json.dumps(payload)}]))
 
 
@@ -99,7 +112,7 @@ def test_full_run(tmp_path: Path):
     assert "Geerbt, nicht verdient" in (settings.songs_dir / "index.html").read_text(encoding="utf-8")
 
     # Jede Anfrage: richtiges Modell, Effort gesetzt, Refusal-Fallback aktiv
-    assert len(server.requests) == 3
+    assert len(server.requests) == 4  # 2x Recherche, Text, Analyse
     for r in server.requests:
         assert r["body"]["model"] == "claude-opus-5-5"
         assert r["body"]["fallbacks"] == "default"
@@ -116,6 +129,26 @@ def test_full_run(tmp_path: Path):
     assert library.read_meta(folder)["status"] == "audio_fertig"
     index = library.build_index(settings.songs_dir).read_text(encoding="utf-8")
     assert "<audio controls" in index
+    assert (folder / "textanalyse.md").is_file()
+
+
+def test_weak_lyrics_get_revised(tmp_path: Path):
+    server = FakeServer(review_scores=(5, 9))
+    settings = Settings(model="claude-opus-5-5", songs_dir=tmp_path, suno_backend="manual")
+    _, runs = pipeline.run(_client(server), settings, profil_path=DEFAULT_PROFILE)
+    assert len(server.requests) == 6  # Recherche 2, Text, Analyse, Überarbeitung, Analyse
+    assert "Zeile eins" in server.requests[4]["body"]["messages"][0]["content"]
+    meta = library.read_meta(runs[0].folder)
+    assert meta["textanalyse"] == {"runden": 2, "gesamt": 9, "bestanden": True}
+    assert runs[0].suno.status == "warte_auf_audio"
+
+
+def test_failing_lyrics_skip_suno(tmp_path: Path):
+    server = FakeServer(review_scores=(4, 5, 6))
+    settings = Settings(model="claude-opus-5-5", songs_dir=tmp_path, suno_backend="manual")
+    _, runs = pipeline.run(_client(server), settings, profil_path=DEFAULT_PROFILE)
+    assert runs[0].suno.status == "text_abgelehnt"
+    assert not (runs[0].folder / "suno_eingabe.txt").exists()
 
 
 def test_refusal_is_reported(tmp_path: Path):

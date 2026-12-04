@@ -11,7 +11,7 @@ import anthropic
 
 from . import library
 from .config import Settings
-from .lyrics import load_profile, write_song
+from .lyrics import load_profile, write_checked_song
 from .research import Topic, TopicReport, research_topics
 from .suno import SunoResult, get_backend
 
@@ -46,8 +46,18 @@ def make_songs(
     backend = get_backend(settings.suno_backend)
     runs = []
     for topic in topics:
-        song = write_song(client, model=settings.model, topic=topic, profil=profil, wunsch=wunsch)
+        song, reviews = write_checked_song(
+            client, model=settings.model, topic=topic, profil=profil, wunsch=wunsch
+        )
         folder = library.save_song(settings.songs_dir, song, topic, settings.model)
+        library.save_reviews(folder, reviews)
+        if not reviews[-1].bestanden:
+            # Text hat die Analyse nicht bestanden: keine Suno-Credits verbrauchen
+            runs.append(SongRun(folder=folder, titel=song.titel, suno=SunoResult(
+                status="text_abgelehnt",
+                hinweis=f"Textanalyse nicht bestanden ({reviews[-1].gesamt}/10), siehe textanalyse.md",
+            )))
+            continue
         result = backend.produce(song, folder)
         if result.audio_files:
             library.attach_audio(folder, result.audio_files)

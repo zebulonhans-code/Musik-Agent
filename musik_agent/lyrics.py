@@ -89,3 +89,99 @@ def trim_to_limits(song: Song) -> Song:
         cut = lyrics[:MAX_LYRICS_CHARS]
         lyrics = cut[: cut.rfind("\n[")] if "\n[" in cut else cut
     return song.model_copy(update={"style": style, "lyrics": lyrics.strip()})
+
+
+# ---------------------------------------------------------------------------
+# Textanalyse: prüft, ob der Text Sinn ergibt, bevor Suno Credits verbraucht
+# ---------------------------------------------------------------------------
+
+PASS_SCORE = 8
+MAX_REVISIONS = 2
+
+
+class Problem(BaseModel):
+    zeile: str = Field(description="Die betroffene Zeile wörtlich")
+    kategorie: str = Field(
+        description="sinn | logik | grammatik | fakten | reim_flow | hook | profil"
+    )
+    erklaerung: str = Field(description="Was genau nicht stimmt")
+    vorschlag: str = Field(description="Konkrete bessere Zeile")
+
+
+class Review(BaseModel):
+    sinn: int = Field(description="1-10: Ergibt jede Zeile Sinn, roter Faden, klare Aussage?")
+    sprache: int = Field(description="1-10: Grammatik, natürliches Deutsch, keine Füllwörter nur für den Reim")
+    fakten: int = Field(description="1-10: Stimmen alle Fakten mit der Recherche überein?")
+    reim_flow: int = Field(description="1-10: Reime, Silben, Rapbarkeit")
+    hook: int = Field(description="1-10: Bleibt der Refrain hängen, passt er zur Aussage?")
+    profil: int = Field(description="1-10: Passt zum Künstlerprofil, hält dessen Grenzen ein?")
+    gesamt: int = Field(description="1-10 Gesamturteil")
+    probleme: list[Problem]
+    fazit: str = Field(description="2-3 Sätze Gesamteinschätzung")
+
+    @property
+    def bestanden(self) -> bool:
+        kritisch = min(self.sinn, self.sprache, self.fakten, self.profil)
+        return self.gesamt >= PASS_SCORE and kritisch >= PASS_SCORE - 1
+
+
+REVIEW_SYSTEM = """Du bist strenge*r Lektor*in für deutschsprachige Rap- und Punktexte.
+Du prüfst Zeile für Zeile, ob der Text Sinn ergibt: Jedes Bild muss etwas bedeuten,
+keine Zeile darf nur für den Reim existieren, Metaphern dürfen nicht schief sein,
+Aussagen dürfen sich nicht widersprechen. Prüfe Fakten gegen die Recherche.
+Sei konkret und ehrlich, lobe nichts, was schwach ist. Suno-Meta-Tags in eckigen
+Klammern sind Regieanweisungen und keine Fehler."""
+
+
+def review_song(
+    client: anthropic.Anthropic, *, model: str, song: Song, topic: Topic, profil: str
+) -> Review:
+    fakten = "\n".join(f"- {f}" for f in topic.fakten)
+    prompt = (
+        f"Künstlerprofil:\n{profil}\n\nThema: {topic.titel}\n{topic.zusammenfassung}\n\n"
+        f"Belegte Fakten aus der Recherche:\n{fakten}\n\n"
+        f"Titel: {song.titel}\n\nText:\n{song.lyrics}\n\nAnalysiere den Text."
+    )
+    return llm.ask_structured(
+        client, model=model, system=REVIEW_SYSTEM, prompt=prompt, schema=Review, effort="high"
+    )
+
+
+def revise_song(
+    client: anthropic.Anthropic, *, model: str, song: Song, review: Review, profil: str
+) -> Song:
+    probleme = "\n".join(
+        f"- [{p.kategorie}] \"{p.zeile}\": {p.erklaerung} Vorschlag: {p.vorschlag}"
+        for p in review.probleme
+    )
+    system = (
+        LYRICS_SYSTEM.format(max_lyrics=MAX_LYRICS_CHARS, max_style=MAX_STYLE_CHARS)
+        + "\n\n"
+        + profil
+    )
+    prompt = (
+        f"Überarbeite diesen Song. Behalte, was gut ist, behebe alle Probleme.\n\n"
+        f"Titel: {song.titel}\nStyle: {song.style}\n\nText:\n{song.lyrics}\n\n"
+        f"Lektorat ({review.gesamt}/10): {review.fazit}\n\nProbleme:\n{probleme}"
+    )
+    revised = llm.ask_structured(
+        client, model=model, system=system, prompt=prompt, schema=Song, effort="high"
+    )
+    return trim_to_limits(revised)
+
+
+def write_checked_song(
+    client: anthropic.Anthropic,
+    *,
+    model: str,
+    topic: Topic,
+    profil: str,
+    wunsch: str | None = None,
+) -> tuple[Song, list[Review]]:
+    """Schreiben → Analyse → ggf. überarbeiten, bis der Text besteht (max. 2 Runden)."""
+    song = write_song(client, model=model, topic=topic, profil=profil, wunsch=wunsch)
+    reviews = [review_song(client, model=model, song=song, topic=topic, profil=profil)]
+    while not reviews[-1].bestanden and len(reviews) <= MAX_REVISIONS:
+        song = revise_song(client, model=model, song=song, review=reviews[-1], profil=profil)
+        reviews.append(review_song(client, model=model, song=song, topic=topic, profil=profil))
+    return song, reviews

@@ -100,6 +100,9 @@ bezahlten Plan zum Zeitpunkt der Erstellung voraus. Prüfe die aktuellen Bedingu
   Songpotenzial (1–10) zerlegt.
 - `lyrics.py`: schreibt Titel, Style-Prompt und Songtext nach Künstlerprofil und hält Sunos
   Längengrenzen ein (Text ≤ 3000, Style ≤ 900 Zeichen).
+- Textanalyse (`review_song`): ein Lektorat prüft Sinn, Sprache, Fakten, Reim/Flow, Hook und
+  Profil. Unter 8/10 wird überarbeitet (max. 2 Runden); besteht der Text dann nicht, geht er
+  nicht zu Suno. Ergebnis steht in `textanalyse.md` im Songordner.
 - `suno/`: Backends (`manual`, `official`). Neue Backends implementieren nur `produce()`.
 - `library.py`: Ablage, Audio anhängen, `index.html`.
 - Lehnt das Modell eine Anfrage ab, springt automatisch ein Fallback-Modell ein

@@ -44,6 +44,27 @@ def save_song(songs_dir: Path, song: Song, topic: Topic, model: str) -> Path:
     return folder
 
 
+def save_reviews(folder: Path, reviews: list) -> None:
+    """Schreibt alle Analyse-Runden als textanalyse.md in den Songordner."""
+    parts = ["# Textanalyse\n"]
+    for i, r in enumerate(reviews, 1):
+        parts.append(
+            f"## Runde {i}: {r.gesamt}/10 {'(bestanden)' if r.bestanden else '(nicht bestanden)'}\n\n"
+            f"Sinn {r.sinn} · Sprache {r.sprache} · Fakten {r.fakten} · Reim/Flow {r.reim_flow} · "
+            f"Hook {r.hook} · Profil {r.profil}\n\n{r.fazit}\n"
+        )
+        for p in r.probleme:
+            parts.append(f"- **{p.kategorie}** „{p.zeile}“: {p.erklaerung} → _{p.vorschlag}_")
+        parts.append("")
+    (folder / "textanalyse.md").write_text("\n".join(parts) + "\n", encoding="utf-8")
+    meta = read_meta(folder)
+    meta["textanalyse"] = {"runden": len(reviews), "gesamt": reviews[-1].gesamt,
+                           "bestanden": reviews[-1].bestanden}
+    if not reviews[-1].bestanden:
+        meta["status"] = "text_abgelehnt"
+    write_meta(folder, meta)
+
+
 def read_meta(folder: Path) -> dict:
     return json.loads((folder / "meta.json").read_text(encoding="utf-8"))
 

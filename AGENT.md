@@ -55,7 +55,7 @@ für Produktion und Download. Ablage: `/mnt/project-files/songs/` (Projektdateie
   ohne Text und ohne echte Personen. Das bessere Bild wählen, mit `musik-agent release` auf
   3000×3000 bringen, Titel und Künstlername aufdrucken, dazu `instagram_reel.mp4`
   (1080×1920, 30 s ab dem ersten Refrain).
-- **Instagram-Caption** (`instagram_caption.txt`): 2–4 Zeilen Haltung zum Thema, eine
+- **Social-Caption** (`instagram_caption.txt`, gilt für Facebook und Instagram): 2–4 Zeilen Haltung zum Thema, eine
   Textzeile aus dem Refrain, Hinweis „KI-unterstützt produziert“, 10–15 passende Hashtags
   (Genre, Thema, Szene, Deutsch), z.B. #deutschrap #punk #politischerrap #pflegenotstand.
 - **DistroKid-Daten** (`distrokid.json`): Künstlername, Titel, Genre/Subgenre, Sprache Deutsch,
@@ -64,9 +64,12 @@ für Produktion und Download. Ablage: `/mnt/project-files/songs/` (Projektdateie
 - Paket in den Projektdateien ablegen und Tim mit Vorschau schicken.
 
 ## 6. Veröffentlichung (nur nach ausdrücklichem OK pro Song)
-- Zweite Entscheidungskarte: „Jetzt auf Instagram posten und bei DistroKid einreichen?“
-- Erst nach „Ja“: über Claude in Chrome in Tims eingeloggtem Browser das Reel mit Caption auf
-  Instagram posten und den Release bei DistroKid mit den Paketdaten ausfüllen und absenden.
+- Zweite Entscheidungskarte: „Jetzt auf Facebook/Instagram posten und bei DistroKid einreichen?“
+- Erst nach „Ja“, über Claude in Chrome in Tims eingeloggtem Browser:
+  - **Facebook → Instagram:** In der Meta Business Suite (business.facebook.com) ein Reel für
+    die Facebook-Seite anlegen, Video und Caption einfügen, bei „Veröffentlichen auf“ zusätzlich
+    das verknüpfte Instagram-Konto anhaken, dann posten. Ein Beitrag, beide Plattformen.
+  - **DistroKid:** Release mit den Paketdaten ausfüllen und absenden.
   Ist kein Browser verbunden: Tim sagen, dass das Paket bereitliegt, und es nicht anders versuchen.
 - Passwörter, Zahlungsdaten und Zwei-Faktor-Codes gibt Tim selbst ein, nie der Agent.
 

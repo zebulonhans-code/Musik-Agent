@@ -49,6 +49,9 @@ für Produktion und Download. Ablage: `/mnt/project-files/songs/` (Projektdateie
 ## 4. Freigabe durch Tim
 - Kurze Nachricht: Thema und warum, pro Kandidat Stilrichtung, Analysepunkte und Suno-Link
   (anhören kostet nichts).
+- Die Textanalyse sichtbar machen: pro Kandidat die Einzelnoten (Sinn, Sprache, Fakten,
+  Reim/Flow, Hook, Profil), was in der Überarbeitung geändert wurde, und alle
+  `textanalyse.md` an die Nachricht anhängen. Nur eine Punktzahl reicht nicht.
 - Dann eine Entscheidungskarte: „Welche Version soll veröffentlicht werden?“ mit einer Option
   pro Kandidat und „Keine davon“. Ohne Antwort passiert nichts weiter.
 - **Veröffentlichungsrhythmus:** Facebook/Instagram darf täglich. Bei DistroKid höchstens

@@ -1,0 +1,85 @@
+So produzierst du den Song bei Suno
+===================================
+
+Weg A: suno.com (Browser oder App)
+  1. https://suno.com/create öffnen und "Custom" (Advanced) wählen.
+  2. TITLE, STYLE und LYRICS unten jeweils ins passende Feld kopieren.
+  3. Create drücken. Suno macht zwei Versionen.
+  4. Gefällt dir eine: Download > MP3 (oder WAV).
+  5. Im Projektordner ausführen:
+       musik-agent audio "songs/2026-12-04_1424_geerbt-nicht-verdient" ~/Downloads/DATEI.mp3
+     Dann liegt das Audio beim Text und erscheint in songs/index.html.
+
+Weg B: Suno MCP in Claude (Beta, Early Access: https://suno.com/mcp)
+  Sag Claude: "Produziere diesen Song mit Suno" und füge den Block unten ein.
+  Der Song landet in deiner Suno-Bibliothek, Download dann wie bei Weg A.
+
+---------------- TITLE ----------------
+Geerbt, nicht verdient
+
+---------------- STYLE ----------------
+german punk rap, aggressive rap verses over boom bap drums, shouted punk chorus, distorted power chords, gang vocals, raw production, 150 bpm, angry male vocals, half-time bridge, energetic breakdown
+
+---------------- LYRICS ----------------
+[Intro]
+[Spoken, über Feedback-Gitarre]
+Einer kriegt ein Konzern geschenkt.
+Und der Rest kriegt 'nen Brief vom Finanzamt.
+
+[Verse 1]
+Wecker um fünf, Schicht in der Halle, Rücken ist Beton,
+Lohnsteuer zieht sich ihren Teil, noch bevor ich ihn bekomm'.
+Mama rechnet nachts am Küchentisch mit Kugelschreiber,
+jeder Cent hat 'nen Namen, jeder Monat wird enger und steiler.
+Drüben im Glaspalast Sekt beim Notartermin,
+'ne Unterschrift, ein Lächeln, ein Milliardenpaket ist jetzt ihm.
+Kein Tag gearbeitet, kein Stück davon geschaffen,
+doch das Gesetz hat 'ne Tür, und die steht nur für sie offen.
+
+[Pre-Chorus]
+Sie nennen's Betriebsvermögen, wir nennen's Raub mit Stempel,
+sie bau'n sich goldene Ausnahmen in jeden Steuer-Tempel!
+
+[Chorus]
+[Gang Vocals, verzerrte Gitarren]
+GEERBT, NICHT VERDIENT! (Hey!)
+Wer schuftet, der zahlt, wer erbt, der kassiert!
+GEERBT, NICHT VERDIENT! (Hey!)
+Holt euch das Geld da, wo es sich stapelt und friert!
+GEERBT, NICHT VERDIENT!
+
+[Verse 2]
+Sie sagen: "Leistung muss sich lohnen", ja, genau, sag ich auch,
+dann zahl auf dein Erbe so viel wie die Pflegekraft auf ihren Lohn, na und?
+Kitas mit Schimmel, Schulklo seit Jahren kaputt,
+doch für die Ausnahme der Reichen ist im Haushalt immer Luft.
+Sie predigen "Sparen", wenn's um Rente geht und Bürgergeld,
+doch wer zehn Firmen erbt, ist plötzlich arm vor der Welt.
+Lobbyisten mit Krawatte schreiben Paragraphen um,
+und im Talkshow-Studio nennen sie uns dann "neidisch und dumm".
+
+[Bridge]
+[Half-time, nur Bass und Stimme]
+Das ist kein Neid, das ist Mathe,
+das ist kein Hass, das ist 'ne Rechnung, die offen ist.
+Wir wollen nicht euer Schloss,
+wir wollen nur, dass ihr endlich mal fair zahlt wie wir.
+
+[Breakdown]
+[Drums setzen ein, Tempo zieht an]
+Zahlt! Zahlt! Zahlt! Zahlt!
+Steuern rauf da oben, Mieten runter hier unten!
+Zahlt! Zahlt! Zahlt! Zahlt!
+
+[Chorus]
+[Gang Vocals, volle Band]
+GEERBT, NICHT VERDIENT! (Hey!)
+Wer schuftet, der zahlt, wer erbt, der kassiert!
+GEERBT, NICHT VERDIENT! (Hey!)
+Holt euch das Geld da, wo es sich stapelt und friert!
+GEERBT, NICHT VERDIENT!
+
+[Outro]
+[Gitarre klingt aus, eine Stimme]
+Und morgen um fünf klingelt wieder mein Wecker.
+Ihrer nicht.

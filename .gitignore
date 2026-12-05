@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# Geheimnisse
+.env
+
+# Erzeugte Songs (Audio ist groß und gehört nicht ins Repo)
+songs/
+
+# API-Keys
+*.env
+gemini.env

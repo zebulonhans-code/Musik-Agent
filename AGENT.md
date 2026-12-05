@@ -61,6 +61,8 @@ für Produktion und Download. Ablage: `/mnt/project-files/songs/` (Projektdateie
 - Jeden fertigen Text zusätzlich als `songtexte/JJJJ-MM-TT Titel (Stil).txt` ablegen (Kopf: Titel,
   Band, Stil, Datum, Status, Suno-Link sobald vorhanden; danach der Text). Ordner auf oberster
   Ebene der Projektdateien, neben `agent/` und `songs/`.
+- Die komplette Suno-Eingabe jeder Version (Titel, Style, Exclude Styles, ggf. Stimme, Lyrics)
+  zusätzlich als `suno-prompts/JJJJ-MM-TT Titel (Stil).txt` ablegen, nach der Produktion mit Suno-Link.
 
 ## 3. Produktion bei Suno (ohne Download)
 - Pro bestandener Version ein `audio-create` (Custom-Modus, neuer idempotency_key) → je 2 Clips.

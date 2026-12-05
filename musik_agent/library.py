@@ -59,6 +59,10 @@ def save_reviews(folder: Path, reviews: list) -> None:
         )
         for p in r.probleme:
             parts.append(f"- **{p.kategorie}** „{p.zeile}“: {p.erklaerung} → _{p.vorschlag}_")
+        for g in getattr(r, "gutachten", []):
+            parts.append(f"\n### Prüfer {g.pruefer}: {g.note}/10\n\n{g.fazit}\n")
+            for p in g.probleme:
+                parts.append(f"- „{p.zeile}“: {p.erklaerung} → _{p.vorschlag}_")
         parts.append("")
     (folder / "textanalyse.md").write_text("\n".join(parts) + "\n", encoding="utf-8")
     meta = read_meta(folder)

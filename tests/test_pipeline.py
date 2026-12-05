@@ -66,7 +66,8 @@ def _review(score):
 
 
 class FakeServer:
-    def __init__(self, refuse=False, review_scores=(9,)):
+    def __init__(self, refuse=False, review_scores=(9,), pruefer_noten=()):
+        self.pruefer_noten = list(pruefer_noten)
         self.requests: list[dict] = []
         self.refuse = refuse
         self.review_scores = list(review_scores)
@@ -85,6 +86,11 @@ class FakeServer:
             payload = TOPICS
         elif "gesamt" in props:
             payload = _review(self.review_scores.pop(0))
+        elif "note" in props:
+            note = self.pruefer_noten.pop(0) if self.pruefer_noten else 9
+            payload = {"note": note, "fazit": "passt" if note >= 8 else "Zahl stimmt nicht",
+                       "probleme": [] if note >= 8 else [{"zeile": "Zeile eins", "kategorie": "fakten",
+                                    "erklaerung": "Zahl nicht belegt", "vorschlag": "belegte Zahl"}]}
         else:
             payload = SONG
         return httpx2.Response(200, json=_msg([{"type": "text", "text": json.dumps(payload)}]))
@@ -112,7 +118,7 @@ def test_full_run(tmp_path: Path):
     assert "Geerbt, nicht verdient" in (settings.songs_dir / "index.html").read_text(encoding="utf-8")
 
     # Jede Anfrage: richtiges Modell, Effort gesetzt, Refusal-Fallback aktiv
-    assert len(server.requests) == 4  # 2x Recherche, Text, Analyse
+    assert len(server.requests) == 8  # 2x Recherche, Text, Lektorat + 4 Prüfer
     for r in server.requests:
         assert r["body"]["model"] == "claude-opus-5-5"
         assert r["body"]["fallbacks"] == "default"
@@ -136,11 +142,23 @@ def test_weak_lyrics_get_revised(tmp_path: Path):
     server = FakeServer(review_scores=(5, 9))
     settings = Settings(model="claude-opus-5-5", songs_dir=tmp_path, suno_backend="manual")
     _, runs = pipeline.run(_client(server), settings, profil_path=DEFAULT_PROFILE)
-    assert len(server.requests) == 6  # Recherche 2, Text, Analyse, Überarbeitung, Analyse
-    assert "Zeile eins" in server.requests[4]["body"]["messages"][0]["content"]
+    assert len(server.requests) == 14  # Recherche 2, Text, Analyse 5, Überarbeitung, Analyse 5
+    assert "Zeile eins" in server.requests[8]["body"]["messages"][0]["content"]
     meta = library.read_meta(runs[0].folder)
     assert meta["textanalyse"] == {"runden": 2, "gesamt": 9, "bestanden": True}
     assert runs[0].suno.status == "warte_auf_audio"
+
+
+def test_failing_pruefer_forces_revision(tmp_path: Path):
+    # Lektorat gibt 9, aber der Faktencheck (erster Prüfer) nur 5 -> Überarbeitung
+    server = FakeServer(review_scores=(9, 9), pruefer_noten=(5,))
+    settings = Settings(model="claude-opus-5-5", songs_dir=tmp_path, suno_backend="manual")
+    _, runs = pipeline.run(_client(server), settings, profil_path=DEFAULT_PROFILE)
+    meta = library.read_meta(runs[0].folder)
+    assert meta["textanalyse"]["runden"] == 2 and meta["textanalyse"]["bestanden"]
+    analyse = (runs[0].folder / "textanalyse.md").read_text(encoding="utf-8")
+    assert "Prüfer Faktencheck: 5/10" in analyse
+    assert "Zahl nicht belegt" in server.requests[8]["body"]["messages"][0]["content"]
 
 
 def test_failing_lyrics_skip_suno(tmp_path: Path):

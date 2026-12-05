@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import anthropic
+from pydantic.json_schema import SkipJsonSchema
 from pydantic import BaseModel, Field
 
 from . import llm
@@ -118,6 +119,45 @@ class Problem(BaseModel):
     vorschlag: str = Field(description="Konkrete bessere Zeile")
 
 
+class Gutachten(BaseModel):
+    """Urteil eines zusätzlichen, spezialisierten Prüfers."""
+    note: int = Field(description="1-10: Wie gut besteht der Text in deinem Prüfbereich?")
+    probleme: list[Problem]
+    fazit: str = Field(description="1-2 Sätze")
+    pruefer: SkipJsonSchema[str] = ""
+
+
+# Zusätzliche Prüfer neben dem Lektorat. Jeder sieht nur seinen Bereich und muss bestehen.
+PRUEFER: dict[str, tuple[str, int]] = {
+    "Faktencheck": (
+        "Du prüfst ausschließlich Fakten. Gehe jede Zahl, jedes Datum, jeden Ort, jede Person und "
+        "jedes Zitat im Text durch und gleiche es mit den belegten Fakten ab. Alles, was nicht "
+        "belegt ist, zu genau ist (z.B. gerundete Zahlen als exakt dargestellt) oder falsch "
+        "zugeordnet wird, ist ein Problem. Meinung und Zuspitzung sind erlaubt, falsche Tatsachen nicht.",
+        8,
+    ),
+    "Flow und Gesang": (
+        "Du bist Produzent*in. Prüfe, ob sich jede Zeile im angegebenen Stil und Tempo rappen bzw. "
+        "singen lässt: Silbenzahl pro Zeile ähnlich, keine Zungenbrecher, Betonung auf natürlichen "
+        "Silben, Refrain kurz genug zum Mitrufen, Abschnitte nicht zu lang für den Stil.",
+        7,
+    ),
+    "Erstes Hören": (
+        "Du bist jemand aus der Zielgruppe und hörst den Song zum ersten Mal nebenbei. Verstehst du "
+        "beim ersten Hören, worum es geht? Wo steigst du aus? Welche Zeilen sind Klischee, peinlich "
+        "oder belehrend? Was bleibt hängen? Sei ehrlich wie ein Freund, nicht höflich.",
+        7,
+    ),
+    "Grenzen und Recht": (
+        "Du prüfst rechtliche und inhaltliche Grenzen: keine Gewaltaufrufe, keine Volksverhetzung, "
+        "keine unbelegten Tatsachenbehauptungen über reale Personen, keine Beleidigung von "
+        "Privatpersonen, keine geschützten Markennamen als Angriff, kein Treten nach unten "
+        "(gegen Arme, Geflüchtete, Kranke). Satire gegen Mächtige ist erlaubt.",
+        8,
+    ),
+}
+
+
 class Review(BaseModel):
     sinn: int = Field(description="1-10: Ergibt jede Zeile Sinn, roter Faden, klare Aussage?")
     sprache: int = Field(description="1-10: Grammatik, natürliches Deutsch, keine Füllwörter nur für den Reim")
@@ -128,11 +168,16 @@ class Review(BaseModel):
     gesamt: int = Field(description="1-10 Gesamturteil")
     probleme: list[Problem]
     fazit: str = Field(description="2-3 Sätze Gesamteinschätzung")
+    gutachten: SkipJsonSchema[list[Gutachten]] = []
 
     @property
     def bestanden(self) -> bool:
         kritisch = min(self.sinn, self.sprache, self.fakten, self.profil)
-        return self.gesamt >= PASS_SCORE and kritisch >= PASS_SCORE - 1
+        lektorat_ok = self.gesamt >= PASS_SCORE and kritisch >= PASS_SCORE - 1
+        return lektorat_ok and all(g.note >= PRUEFER[g.pruefer][1] for g in self.gutachten)
+
+    def alle_probleme(self) -> list[Problem]:
+        return list(self.probleme) + [p for g in self.gutachten for p in g.probleme]
 
 
 REVIEW_SYSTEM = """Du bist strenge*r Lektor*in für deutschsprachige Rap- und Punktexte.
@@ -152,9 +197,17 @@ def review_song(
         f"Belegte Fakten aus der Recherche:\n{fakten}\n\n"
         f"Titel: {song.titel}\n\nText:\n{song.lyrics}\n\nAnalysiere den Text."
     )
-    return llm.ask_structured(
+    review = llm.ask_structured(
         client, model=model, system=REVIEW_SYSTEM, prompt=prompt, schema=Review, effort="high"
     )
+    for name, (aufgabe, _) in PRUEFER.items():
+        gutachten = llm.ask_structured(
+            client, model=model, system=aufgabe, schema=Gutachten, effort="high",
+            prompt=prompt.replace("Analysiere den Text.", f"Stil: {song.style}\n\nPrüfe den Text."),
+        )
+        gutachten.pruefer = name
+        review.gutachten.append(gutachten)
+    return review
 
 
 def revise_song(
@@ -162,7 +215,7 @@ def revise_song(
 ) -> Song:
     probleme = "\n".join(
         f"- [{p.kategorie}] \"{p.zeile}\": {p.erklaerung} Vorschlag: {p.vorschlag}"
-        for p in review.probleme
+        for p in review.alle_probleme()
     )
     system = (
         LYRICS_SYSTEM.format(max_lyrics=MAX_LYRICS_CHARS, max_style=MAX_STYLE_CHARS)

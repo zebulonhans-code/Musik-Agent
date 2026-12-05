@@ -45,8 +45,18 @@ für Produktion und Download. Ablage: `/mnt/project-files/songs/` (Projektdateie
   **Sinn** (jedes Bild bedeutet etwas, roter Faden, keine Zeile nur für den Reim, keine schiefen
   Metaphern, keine Widersprüche), **Sprache**, **Fakten** (nur Belegtes), **Reim/Flow**,
   **Hook**, **Profil** (Haltung, Grenzen, Stilrichtung).
-- Bestanden: Gesamt ≥ 8 und Sinn, Sprache, Fakten, Profil jeweils ≥ 7. Sonst überarbeiten und
-  neu prüfen, höchstens 2 Runden. Besteht eine Version nicht, wird sie nicht produziert.
+- **Zusätzlich vier unabhängige Prüfer**, jeder getrennt und nur mit seinem Blick, jeder mit
+  Note 1–10, Problemzeilen und Vorschlag:
+  1. **Faktencheck** (jede Zahl, jedes Datum, jedes Zitat gegen die Quellen; muss ≥ 8)
+  2. **Flow und Gesang** (Silben, Betonung, rap- bzw. singbar im Stil und Tempo; ≥ 7)
+  3. **Erstes Hören** (Zielgruppe hört nebenbei: verständlich? Klischee, peinlich, belehrend? ≥ 7)
+  4. **Grenzen und Recht** (Gewalt, Volksverhetzung, Persönlichkeitsrechte, Marken, nach unten
+     treten; muss ≥ 8)
+  Beim manuellen Lauf: jeden Prüfer als eigenen Durchgang machen, nicht in einem Rutsch.
+- Bestanden: Lektorat Gesamt ≥ 8 und Sinn, Sprache, Fakten, Profil jeweils ≥ 7 **und** alle vier
+  Prüfer über ihrer Schwelle. Sonst alle Probleme zusammen überarbeiten und komplett neu prüfen,
+  höchstens 2 Runden. Besteht eine Version nicht, wird sie nicht produziert.
+- Im Bericht an Tim pro Version: Lektorat-Noten plus die vier Prüfernoten.
 - Ergebnis als `textanalyse.md` im Ordner der Version.
 
 ## 3. Produktion bei Suno (ohne Download)

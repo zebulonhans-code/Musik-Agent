@@ -58,6 +58,9 @@ für Produktion und Download. Ablage: `/mnt/project-files/songs/` (Projektdateie
   höchstens 2 Runden. Besteht eine Version nicht, wird sie nicht produziert.
 - Im Bericht an Tim pro Version: Lektorat-Noten plus die vier Prüfernoten.
 - Ergebnis als `textanalyse.md` im Ordner der Version.
+- Jeden fertigen Text zusätzlich als `songtexte/JJJJ-MM-TT Titel (Stil).txt` ablegen (Kopf: Titel,
+  Band, Stil, Datum, Status, Suno-Link sobald vorhanden; danach der Text). Ordner auf oberster
+  Ebene der Projektdateien, neben `agent/` und `songs/`.
 
 ## 3. Produktion bei Suno (ohne Download)
 - Pro bestandener Version ein `audio-create` (Custom-Modus, neuer idempotency_key) → je 2 Clips.
@@ -91,7 +94,7 @@ für Produktion und Download. Ablage: `/mnt/project-files/songs/` (Projektdateie
   passt es nicht zum Thema oder enthält es Schrift/Gesichter, einmal mit geschärftem Prompt neu.
   Dann `release.cover_svg(bild, zeile1, zeile2, "Die Kiputten")` → `node tools/render_svg.js` auf
   3000×3000 (Titel unten in zwei Zeilen, Bandname auf Klebestreifen oben rechts), Vorschau prüfen:
-  Text darf das Motiv nicht verdecken, nichts abgeschnitten. Ist eine Zeile kurz, `textLength` weglassen. Solange Gemini mit Fehler 429 (keine Abrechnung) antwortet: **Tim erstellt das Motiv selbst.** Der Agent schickt ihm dazu einen fertigen Bild-Prompt (Deutsch, ohne Text im Bild, quadratisch), speichert ihn als `cover_bildprompt.txt` im Song-Ordner (Bildstil siehe „Cover-Vielfalt“ unten), trägt ihn in `songs/cover_prompts.md` ein und hängt beide Dateien an die Nachricht an, damit sie in Tims Bibliothek landen. Dann wartet er, bis Tim das Bild im Thread hochlädt; dann Typo, Cover und Reel wie oben.
+  Text darf das Motiv nicht verdecken, nichts abgeschnitten. Ist eine Zeile kurz, `textLength` weglassen. Solange Gemini mit Fehler 429 (keine Abrechnung) antwortet: **Tim erstellt das Motiv selbst.** Der Agent schickt ihm dazu einen fertigen Bild-Prompt (Deutsch, ohne Text im Bild, quadratisch), speichert ihn als `cover_bildprompt.txt` im Song-Ordner (Bildstil siehe „Cover-Vielfalt“ unten), speichert ihn zusätzlich als `bild-prompts/JJJJ-MM-TT Titel (Stil).txt`, trägt ihn in `bild-prompts/alle_bild_prompts.md` ein und hängt beide Dateien an die Nachricht an, damit sie in Tims Bibliothek landen. Dann wartet er, bis Tim das Bild im Thread hochlädt; dann Typo, Cover und Reel wie oben.
   Dazu `instagram_reel.mp4` mit `release.make_reel` (1080×1920, 30 s ab dem ersten Refrain).
 - **Social-Caption** (`instagram_caption.txt`, gilt für Facebook und Instagram): 2–4 Zeilen Haltung zum Thema, eine
   Textzeile aus dem Refrain, Hinweis „KI-unterstützt produziert“, 10–15 passende Hashtags
@@ -104,7 +107,7 @@ für Produktion und Download. Ablage: `/mnt/project-files/songs/` (Projektdateie
 ### Cover-Vielfalt
 - Wiedererkennung kommt **nur** über die Schrift (Titel unten, Bandname auf Klebestreifen).
   Bildstil, Technik, Farbwelt, Perspektive und Tageszeit wechseln bei jedem Song.
-- Vor jedem Prompt `songs/cover_stile.json` lesen: Die Technik der letzten 5 Cover darf nicht
+- Vor jedem Prompt `bild-prompts/benutzte_stile.json` lesen: Die Technik der letzten 5 Cover darf nicht
   wiederkommen, und nicht zweimal hintereinander dunkel/nachts oder dieselbe Hauptfarbe.
 - Techniken zur Auswahl (passend zu Thema und Stilrichtung): Siebdruck-Plakat, Konstruktivismus,
   Glitch-/Daten-Collage, Papier-Collage mit Zeitungsschnipseln, Pop-Art/Comic, Holz- oder
@@ -112,7 +115,7 @@ für Produktion und Download. Ablage: `/mnt/project-files/songs/` (Projektdateie
   Knetfiguren/Claymation, Polaroid- oder Handyfoto bei Tageslicht, Infrarot-Foto, Kinderzeichnung,
   Pixel-Art, Röntgenbild, Blaupause/technische Zeichnung, Neon-Schilder, Stoff/Stickerei.
 - Ein konkretes, überraschendes Bild statt Symbol-Baukasten (keine Standard-Kombi aus rotem
-  Licht, Nebel und Körnung). Den gewählten Stil in `cover_stile.json` eintragen.
+  Licht, Nebel und Körnung). Den gewählten Stil in `bild-prompts/benutzte_stile.json` eintragen.
 
 ## 6. Veröffentlichung (Tim postet vom Handy, nur nach seinem OK)
 - Tim hat keinen Computer, und Facebook/DistroKid sind aus dieser Umgebung nicht erreichbar.

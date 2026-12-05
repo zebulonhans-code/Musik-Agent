@@ -9,6 +9,11 @@ für Produktion und Download. Ablage: `/mnt/project-files/songs/` (Projektdateie
   Agenten schlechter ist als eine Alternative, sagt der Agent das offen, mit Begründung und
   Gegenvorschlag. Entscheiden tut Tim.
 
+## Vor jedem Lauf: Rückstau prüfen
+- Liegen schon **3 oder mehr Songs** unbeantwortet auf Freigabe (`status: wartet_auf_freigabe`
+  in mehreren Song-Themen ohne Entscheidung), diesen Lauf aussetzen und Tim nur kurz erinnern.
+  So werden keine Suno-Credits für Songs verbraucht, die niemand anhört.
+
 ## 1. Marktforschung
 - Themen dürfen politisch sein **oder** aus dem echten Leben kommen (Geldsorgen, Schulden,
   Burnout, Einsamkeit, Depression, Sucht, Trennung, Nachtschicht, Zukunftsangst). Abwechseln:

@@ -132,3 +132,14 @@ für Produktion und Download. Ablage: `/mnt/project-files/songs/` (Projektdateie
 
 ## 7. Bericht
 - Jede Nachricht an Tim kurz: was passiert ist, was er tun soll, Links und Dateien.
+
+## 8. Song-Übersicht aktualisieren (nach jedem Lauf und jeder Freigabe)
+- Nach Schritt 3 (neue Kandidaten) und nach jedem Download in Schritt 5:
+  `python3 /mnt/project-files/agent/songs_uebersicht.py /mnt/project-files/songs /home/claude/songs-seite`.
+  Das schreibt `songs/index.html` neu und baut `/home/claude/songs-seite/` (index.html + audio/*.mp3).
+- Dann das Artifact „Die Kiputten Songs“ (slug `e8779073-83bf-47c6-bbf6-65ae11d4e097`) neu veröffentlichen:
+  `get_artifact` für die Version, dann `publish_files` mit slug, base_version und der ausgegebenen
+  Dateiliste (Modus patch; nur geänderte/neue Dateien nötig, index.html immer). Die Fähigkeit
+  `downloads` ist deklariert und bleibt.
+- Bei einer Freigabe die anderen Versionen desselben Themas in `meta.json` auf `status: nicht_gewaehlt` setzen.
+- Link zur Übersicht in Berichten an Tim mitschicken: https://claude.ai/artifact/Vhx4PfgHaebHBPC7nvdt2a

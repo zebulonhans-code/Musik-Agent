@@ -133,6 +133,8 @@ für Produktion und Download. Ablage: `/mnt/project-files/songs/` (Projektdateie
 ## 7. Bericht
 - Jede Nachricht an Tim kurz: was passiert ist, was er tun soll, Links und Dateien.
 
+- Download-Credits: am 7.12. auf 0 aufgebraucht (alle Versionen als MP3 geladen), neue ab 30.12. Bis dahin bei Freigaben die vorhandene MP3 nutzen und die WAV für DistroKid nach dem 30.12. nachladen; das Tim sagen.
+
 ## 8. Song-Übersicht aktualisieren (nach jedem Lauf und jeder Freigabe)
 - Nach Schritt 3 (neue Kandidaten) und nach jedem Download in Schritt 5:
   `python3 /mnt/project-files/agent/songs_uebersicht.py /mnt/project-files/songs /home/claude/songs-seite`.

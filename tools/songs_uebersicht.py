@@ -130,7 +130,7 @@ pre{white-space:pre-wrap;font:14px/1.5 Archivo,sans-serif;margin:6px 0 0;color:v
 <h2>Warten auf deine Auswahl</h2><div id="offen"></div>
 <h2>Nicht gewählt und Tests</h2><div id="rest"></div>
 </div>
-<div class="bar" id="bar" hidden><span id="anz">0 ausgewählt</span><span class="btns" style="margin:0"><button class="b" id="alle">Alle freigegebenen</button><button class="b rot" id="zip">Als ZIP speichern</button></span><span class="msg" id="zmsg" role="status" style="color:inherit;width:100%"></span></div>
+<div class="bar" id="bar" hidden><span id="anz">0 ausgewählt</span><span class="btns" style="margin:0"><button class="b" id="alle">Alle auswählen</button><button class="b rot" id="zip">Als ZIP speichern</button></span><span class="msg" id="zmsg" role="status" style="color:inherit;width:100%"></span></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script id="daten" type="application/json">/*DATEN*/</script>
 <script>{

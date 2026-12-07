@@ -128,7 +128,8 @@ pre{white-space:pre-wrap;font:14px/1.5 Archivo,sans-serif;margin:6px 0 0;color:v
 <p class="lead" id="lead">Alle Songs zum Anhören. Freigegebene Songs kannst du hier direkt abspielen, einzeln als MP3 speichern oder mehrere auswählen und zusammen als ZIP speichern. Die anderen hörst du über Suno.</p>
 <h2>Freigegeben</h2><div id="frei"></div>
 <h2>Warten auf deine Auswahl</h2><div id="offen"></div>
-<h2>Nicht gewählt und Tests</h2><div id="rest"></div>
+<h2>Tests</h2><p class="hint" style="margin:-6px 0 12px">Die ersten Probesongs vom 4.12., bevor der tägliche Ablauf stand. Je zwei Takes.</p><div id="tests"></div>
+<h2>Nicht gewählte Versionen</h2><div id="rest"></div>
 </div>
 <div class="bar" id="bar" hidden><span id="anz">0 ausgewählt</span><span class="btns" style="margin:0"><button class="b" id="alle">Alle auswählen</button><button class="b rot" id="zip">Als ZIP speichern</button></span><span class="msg" id="zmsg" role="status" style="color:inherit;width:100%"></span></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -139,12 +140,14 @@ const ORDNER=D.modus==='ordner';
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mmss=s=>s?Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0'):'';
 const datum=d=>{const [y,m,t]=d.split('-');return `${+t}.${+m}.${y}`};
+const takeName=(p,i,n)=>n>1?'Take '+(i+1):'';
 const src=p=>ORDNER?p:'audio/'+p.split('/').pop();
 const lab={freigegeben:['frei','Freigegeben'],wartet_auf_freigabe:['offen','Wartet auf dich'],nicht_gewaehlt:['','Nicht gewählt'],test:['','Test']};
 function version(v,i,gi){
   const [k,t]=lab[v.status]||['',v.status];
   let h=`<div class="v"><div class="vk"><span class="stil">${e(v.stil)}${v.dauer?' · '+mmss(v.dauer):''}</span><span class="tag ${k}">${e(t)}</span></div>`;
   for(const [j,p] of v.mp3.entries()){
+    if(v.mp3.length>1)h+=`<p class="hint" style="margin:8px 0 0">${takeName(p,j,v.mp3.length)}</p>`;
     h+=`<audio controls preload="none" src="${e(src(p))}"></audio><div class="btns"><label class="b wahl"><input type="checkbox" class="pick" data-p="${e(src(p))}"> Auswählen</label>`;
     h+=ORDNER?`<a class="b rot" href="${e(p)}" download>MP3 speichern</a>`:`<button class="b rot dl" data-p="${e(src(p))}">MP3 speichern</button>`;
     if(j===0&&v.wav&&ORDNER)h+=`<a class="b" href="${e(v.wav)}" download>WAV für DistroKid</a>`;
@@ -163,7 +166,8 @@ function karte(g,gi){
 const fill=(id,arr)=>{document.getElementById(id).innerHTML=arr.length?arr.map(karte).join(''):'<p class="leer">Gerade nichts.</p>'};
 fill('frei',D.songs.filter(g=>g.gruppe==='frei').map(g=>({...g,versionen:g.versionen.filter(v=>v.status==='freigegeben')})));
 fill('offen',D.songs.filter(g=>g.gruppe==='offen'));
-fill('rest',D.songs.filter(g=>g.gruppe==='verworfen'||g.gruppe==='test').map(g=>({...g,versionen:g.versionen.filter(v=>v.status!=='freigegeben')})).concat(D.songs.filter(g=>g.gruppe==='frei').map(g=>({...g,versionen:g.versionen.filter(v=>v.status!=='freigegeben')})).filter(g=>g.versionen.length)));
+fill('tests',D.songs.filter(g=>g.gruppe==='test'));
+fill('rest',D.songs.filter(g=>g.gruppe==='verworfen').map(g=>({...g,versionen:g.versionen.filter(v=>v.status!=='freigegeben')})).concat(D.songs.filter(g=>g.gruppe==='frei').map(g=>({...g,versionen:g.versionen.filter(v=>v.status!=='freigegeben')})).filter(g=>g.versionen.length)));
 {
   const picks=[...document.querySelectorAll('.pick')],bar=document.getElementById('bar'),anz=document.getElementById('anz'),zmsg=document.getElementById('zmsg');
   const upd=()=>{const n=picks.filter(c=>c.checked).length;anz.textContent=n+' ausgewählt';bar.hidden=!picks.length};

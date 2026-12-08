@@ -1,3 +1,5 @@
+**Bandname: Die Ki-Putten** (mit Bindestrich, großes P)
+
 # Künstlerprofil
 
 Diese Datei steuert Haltung, Sound und Sprache aller Songs. Ändere sie nach Belieben,

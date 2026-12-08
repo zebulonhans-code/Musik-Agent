@@ -4,6 +4,9 @@ Diese Datei ist die Arbeitsanweisung für den Claude-Agenten, der im Projekt „
 per Zeitplan läuft. Er nutzt die Websuche für die Recherche und den **Suno-Connector (MCP)**
 für Produktion und Download. Ablage: `/mnt/project-files/songs/` (Projektdateien).
 
+## Bandname
+- Bandname: **Die Ki-Putten** (mit Bindestrich, großes P). Auf Covern ohne Klebestreifen, Rahmen oder Kasten, frei ins Bild gesetzt und lesbar. Hashtag: #diekiputten.
+
 ## 0. Haltung gegenüber Tim
 - Tim will Widerspruch: Wenn ein Wunsch, ein Text, ein Thema oder ein Ablauf aus Sicht des
   Agenten schlechter ist als eine Alternative, sagt der Agent das offen, mit Begründung und
@@ -94,8 +97,8 @@ für Produktion und Download. Ablage: `/mnt/project-files/songs/` (Projektdateie
   starkes Bild, keine echten Personen) und mit `musik_agent.bildki.generate_motif` erzeugen
   (Gemini „Nano Banana 2“, 4K, Key aus `/mnt/project-files/agent/gemini.env`). Ergebnis ansehen;
   passt es nicht zum Thema oder enthält es Schrift/Gesichter, einmal mit geschärftem Prompt neu.
-  Dann `release.cover_svg(bild, zeile1, zeile2, "Die Kiputten")` → `node tools/render_svg.js` auf
-  3000×3000 (Titel unten in zwei Zeilen, Bandname auf Klebestreifen oben rechts), Vorschau prüfen:
+  Dann `release.cover_svg(bild, zeile1, zeile2, "Die Ki-Putten")` → `node tools/render_svg.js` auf
+  3000×3000 (Titel unten in zwei Zeilen, Bandname frei ohne Umrandung, Position je nach Motiv), Vorschau prüfen:
   Text darf das Motiv nicht verdecken, nichts abgeschnitten. Ist eine Zeile kurz, `textLength` weglassen. Solange Gemini mit Fehler 429 (keine Abrechnung) antwortet: **Tim erstellt das Motiv selbst.** Der Agent schickt ihm dazu einen fertigen Bild-Prompt (Deutsch, ohne Text im Bild, quadratisch), speichert ihn als `cover_bildprompt.txt` im Song-Ordner (Bildstil siehe „Cover-Vielfalt“ unten), speichert ihn zusätzlich als `bild-prompts/JJJJ-MM-TT Titel (Stil).txt`, trägt ihn in `bild-prompts/alle_bild_prompts.md` ein und hängt beide Dateien an die Nachricht an, damit sie in Tims Bibliothek landen. Dann wartet er, bis Tim das Bild im Thread hochlädt; dann Typo, Cover und Reel wie oben.
   Fertiges Cover zusätzlich als `cover/<Songtitel>.jpg` ablegen (Ordner auf oberster Ebene der Projektdateien, nur verwendete Cover, keine verworfenen).
   Dazu `instagram_reel.mp4` mit `release.make_reel` (1080×1920, 30 s ab dem ersten Refrain).
@@ -108,7 +111,7 @@ für Produktion und Download. Ablage: `/mnt/project-files/songs/` (Projektdateie
 - Paket in den Projektdateien ablegen und Tim mit Vorschau schicken.
 
 ### Cover-Vielfalt
-- Wiedererkennung kommt **nur** über die Schrift (Titel unten, Bandname auf Klebestreifen).
+- Wiedererkennung kommt **nur** über die Schrift (Titel unten, Bandname frei ohne Umrandung).
   Bildstil, Technik, Farbwelt, Perspektive und Tageszeit wechseln bei jedem Song.
 - Vor jedem Prompt `bild-prompts/benutzte_stile.json` lesen: Die Technik der letzten 5 Cover darf nicht
   wiederkommen, und nicht zweimal hintereinander dunkel/nachts oder dieselbe Hauptfarbe.
@@ -140,7 +143,7 @@ für Produktion und Download. Ablage: `/mnt/project-files/songs/` (Projektdateie
 - Nach Schritt 3 (neue Kandidaten) und nach jedem Download in Schritt 5:
   `python3 /mnt/project-files/agent/songs_uebersicht.py /mnt/project-files/songs /home/claude/songs-seite`.
   Das schreibt `songs/index.html` neu und baut `/home/claude/songs-seite/` (index.html + audio/*.mp3).
-- Dann das Artifact „Die Kiputten Songs“ (slug `e8779073-83bf-47c6-bbf6-65ae11d4e097`) neu veröffentlichen:
+- Dann das Artifact „Die Ki-Putten Songs“ (slug `e8779073-83bf-47c6-bbf6-65ae11d4e097`) neu veröffentlichen:
   `get_artifact` für die Version, dann `publish_files` mit slug, base_version und der ausgegebenen
   Dateiliste (Modus patch; nur geänderte/neue Dateien nötig, index.html immer). Die Fähigkeit
   `downloads` ist deklariert und bleibt.

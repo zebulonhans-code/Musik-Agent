@@ -82,7 +82,7 @@ def seite(liste, modus):
 VORLAGE = r"""<!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Die Kiputten Songs</title>
+<title>Die Ki-Putten Songs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -124,7 +124,7 @@ pre{white-space:pre-wrap;font:14px/1.5 Archivo,sans-serif;margin:6px 0 0;color:v
 .msg{font-size:14px;margin:4px 0 0;color:var(--red)}
 .leer{color:var(--mut)}
 </style></head><body><div class="wrap">
-<h1>Die Kiputten <span>Songs</span></h1>
+<h1>Die Ki-Putten <span>Songs</span></h1>
 <p class="lead" id="lead">Alle Songs zum Anhören. Freigegebene Songs kannst du hier direkt abspielen, einzeln als MP3 speichern oder mehrere auswählen und zusammen als ZIP speichern. Die anderen hörst du über Suno.</p>
 <h2>Freigegeben</h2><div id="frei"></div>
 <h2>Warten auf deine Auswahl</h2><div id="offen"></div>
@@ -182,7 +182,7 @@ fill('rest',D.songs.filter(g=>g.gruppe==='verworfen').map(g=>({...g,versionen:g.
       for(const p of sel){zmsg.textContent=`Lade ${++i} von ${sel.length} …`;zip.file(p.split('/').pop(),await (await fetch(p)).blob())}
       zmsg.textContent='Packe ZIP …';
       const blob=await zip.generateAsync({type:'blob'});
-      const name='Die-Kiputten-Songs.zip';
+      const name='Die-Ki-Putten-Songs.zip';
       if(ORDNER){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();zmsg.textContent='Fertig.';return}
       const dl=window.claude?.use?await window.claude.use('downloads'):null;
       if(!dl){zmsg.textContent='Speichern geht hier nicht.';return}

@@ -24,11 +24,8 @@
   <path d="M 680 388 C 640 430, 560 450, 545 500 C 532 540, 500 555, 480 580" fill="none" stroke="#f2c14e" stroke-width="26" stroke-linecap="round" filter="url(#rough)"/>
   <path d="M 680 388 C 640 430, 560 450, 545 500 C 532 540, 500 555, 480 580" fill="none" stroke="#111" stroke-width="4" stroke-dasharray="2 18" stroke-linecap="round"/>
   <ellipse cx="470" cy="590" rx="120" ry="22" fill="#f2c14e" stroke="#111" stroke-width="4" filter="url(#rough)"/>
-  <!-- Bandname als Klebeband -->
-  <g transform="translate(40,60) rotate(-4)">
-    <rect width="500" height="80" fill="#111" filter="url(#rough)"/>
-    <text x="22" y="56" font-family="DejaVu Sans" font-weight="bold" font-size="50" fill="#efe9dc" textLength="456" lengthAdjust="spacingAndGlyphs">DIE KIPUTTEN</text>
-  </g>
+  <!-- Bandname frei, ohne Umrandung -->
+  <text x="44" y="104" transform="rotate(-4 44 104)" font-family="Inter Display" font-weight="900" font-size="58" letter-spacing="2" fill="#111">DIE KI-PUTTEN</text>
   <!-- Titel -->
   <g filter="url(#rough)">
     <rect x="0" y="815" width="1000" height="185" fill="#111"/>

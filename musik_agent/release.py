@@ -87,8 +87,11 @@ def write_release_files(folder: Path, *, caption: str, distrokid: dict) -> None:
     )
 
 
-def cover_svg(bild: Path, zeile1: str, zeile2: str, band: str) -> str:
-    """SVG-Vorlage: KI-Motiv + Titel unten (2 Zeilen) + Bandname auf Klebestreifen oben rechts.
+def cover_svg(bild: Path, zeile1: str, zeile2: str, band: str = "Die Ki-Putten", *,
+              band_x: int = 956, band_y: int = 86, band_anchor: str = "end",
+              band_fill: str = "#efe9dc", band_size: int = 54) -> str:
+    """SVG-Vorlage: KI-Motiv + Titel unten (2 Zeilen) + Bandname frei ohne Umrandung (Standard oben rechts).
+    Bandname immer „Die Ki-Putten“ (Tim, 8.12.): kein Klebestreifen, kein Rahmen.
 
     Rendern mit `node tools/render_svg.js cover.svg cover.png 3000` (Schrift: Inter Display Black).
     """
@@ -104,12 +107,12 @@ def cover_svg(bild: Path, zeile1: str, zeile2: str, band: str) -> str:
   <feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.9 1.3" result="m"/>
   <feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="9" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="6"/></filter>
+ <filter id="shadow" x="-10%" y="-30%" width="120%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000" flood-opacity="0.55"/></filter>
  <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.75"/></linearGradient>
 </defs>
 <image href="data:{mime};base64,{b64}" x="0" y="0" width="1000" height="1000" preserveAspectRatio="xMidYMid slice"/>
 <rect x="0" y="760" width="1000" height="240" fill="url(#fade)"/>
-<g transform="translate(560,40) rotate(3)" filter="url(#rough)"><rect width="410" height="78" fill="#efe9dc"/></g>
-<text x="765" y="98" transform="rotate(3 765 80)" text-anchor="middle" font-family="Inter Display" font-weight="900" font-size="52" letter-spacing="4" fill="#111" filter="url(#stamp)" textLength="370" lengthAdjust="spacingAndGlyphs">{bd}</text>
+<text x="{band_x}" y="{band_y}" text-anchor="{band_anchor}" font-family="Inter Display" font-weight="900" font-size="{band_size}" letter-spacing="2" fill="{band_fill}" filter="url(#shadow)">{bd}</text>
 <g filter="url(#stamp)">
  <text x="44" y="880" font-family="Inter Display" font-weight="900" font-size="150" letter-spacing="-3" fill="#efe9dc" textLength="912" lengthAdjust="spacingAndGlyphs">{z1}</text>
  <text x="44" y="962" font-family="Inter Display" font-weight="900" font-size="88" fill="#d0112b" textLength="912" lengthAdjust="spacingAndGlyphs">{z2}</text>

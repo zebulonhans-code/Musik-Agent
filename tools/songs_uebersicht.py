@@ -193,7 +193,7 @@ function version(v,i,gi){
   if(!v.mp3.length&&links.length)h+='<p class="hint">In der Suno-App kannst du den Song auch herunterladen.</p>';
   if(v.wav&&!v.mp3.length)h+=ORDNER?`<div class="btns"><a class="b" href="${e(v.wav)}" download>WAV speichern</a></div>`:`<div class="btns"><button class="b dl" data-p="wav/${e(v.wav.split('/').pop())}">WAV speichern</button></div><p class="msg" role="status"></p>`;
   if(v.wav&&v.wav_gross&&!ORDNER)h+='<p class="hint">Die WAV ist zu groß für diese Seite. Du findest sie in der Projekt-Bibliothek unter songs/'+e(v.ordner)+'.</p>';
-  else if(v.wav)h+='<p class="hint">WAV ist die verlustfreie Datei für DistroKid (groß, ca. 30 MB, Laden dauert etwas).</p>';
+  else if(v.wav)h+='<p class="hint">WAV ist die verlustfreie Datei für DistroKid. Sie kommt als ZIP (ca. 30 MB, Laden dauert etwas), in der Dateien-App antippen zum Entpacken.</p>';
   else if(v.wav_spaeter)h+='<p class="hint">WAV kommt nach dem 30.12., wenn es wieder Download-Credits gibt.</p>';
   if(v.text)h+=`<details><summary>Text</summary><pre>${e(v.text)}</pre></details>`;
   return h+'</div>';
@@ -275,6 +275,16 @@ fill('rest',D.songs.filter(g=>g.gruppe==='verworfen').map(g=>({...g,versionen:g.
     }catch(err){zmsg.textContent=err&&err.code==='declined'?'Abgebrochen.':err&&err.code==='host_unavailable'?'Die App kann hier nicht speichern. Öffne die Seite im Browser.':'Das hat nicht geklappt.'}
   });
 }
+const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+async function zipStore(name,blob){
+  const d=new Uint8Array(await blob.arrayBuffer());let c=0xFFFFFFFF;for(let i=0;i<d.length;i++)c=CRCT[(c^d[i])&255]^(c>>>8);c=(c^0xFFFFFFFF)>>>0;
+  const nm=new TextEncoder().encode(name),L=d.length;
+  const lh=new DataView(new ArrayBuffer(30));[[0,0x04034b50,4],[4,20,2],[6,0x0800,2],[8,0,2],[10,0,2],[12,0x21,2],[14,c,4],[18,L,4],[22,L,4],[26,nm.length,2],[28,0,2]].forEach(([o,v,s])=>s===4?lh.setUint32(o,v,true):lh.setUint16(o,v,true));
+  const ch=new DataView(new ArrayBuffer(46));[[0,0x02014b50,4],[4,20,2],[6,20,2],[8,0x0800,2],[10,0,2],[12,0,2],[14,0x21,2],[16,c,4],[20,L,4],[24,L,4],[28,nm.length,2],[30,0,2],[32,0,2],[34,0,2],[36,0,2],[38,0,4],[42,0,4]].forEach(([o,v,s])=>s===4?ch.setUint32(o,v,true):ch.setUint16(o,v,true));
+  const off=30+nm.length+L,cl=46+nm.length;
+  const ed=new DataView(new ArrayBuffer(22));[[0,0x06054b50,4],[4,0,2],[6,0,2],[8,1,2],[10,1,2],[12,cl,4],[16,off,4],[20,0,2]].forEach(([o,v,s])=>s===4?ed.setUint32(o,v,true):ed.setUint16(o,v,true));
+  return new Blob([lh,nm,d,ch,nm,ed],{type:'application/zip'});
+}
 if(!ORDNER){
   const btns=[...document.querySelectorAll('.dl')];
   const dlp=window.claude?.use?window.claude.use('downloads'):Promise.resolve(null);
@@ -282,9 +292,12 @@ if(!ORDNER){
     if(!dl){btns.forEach(b=>{b.hidden=true;b.parentElement.insertAdjacentHTML('beforeend','<span class="hint">Speichern geht hier nicht, nimm den Suno-Link.</span>')});return}
     btns.forEach(b=>b.addEventListener('click',async()=>{
       const msg=b.parentElement.nextElementSibling;msg.textContent='Lade …';
-      try{const blob=await (await fetch(b.dataset.p)).blob();
-        await dl.save({filename:b.dataset.p.split('/').pop(),data:blob});msg.textContent='Gespeichert.';}
-      catch(err){msg.textContent=err&&err.code==='declined'?'Abgebrochen.':err&&err.code==='host_unavailable'?'Die App kann hier nicht speichern. Öffne die Seite im Browser.':'Speichern hat nicht geklappt.';}
+      try{let blob=await (await fetch(b.dataset.p)).blob();let name=b.dataset.p.split('/').pop();
+        if(name.endsWith('.wav')){
+          // .wav ist im Speichern-Dialog nicht erlaubt, .zip schon: WAV ungepackt in ein ZIP legen.
+          msg.textContent='Packe WAV in ZIP …';blob=await zipStore(name,blob);name=name.replace(/\.wav$/,'-wav.zip');}
+        await dl.save({filename:name,data:blob});msg.textContent=name.endsWith('.zip')?'Gespeichert. Tipp in der Dateien-App auf das ZIP, dann liegt die WAV daneben.':'Gespeichert.';}
+      catch(err){msg.textContent=err&&err.code==='declined'?'Abgebrochen.':err&&err.code==='host_unavailable'?'Die App kann hier nicht speichern. Öffne die Seite im Browser.':'Speichern hat nicht geklappt'+(err&&err.code?' ('+err.code+').':'.');}
     }));
   }).catch(()=>btns.forEach(b=>b.hidden=true));
 }

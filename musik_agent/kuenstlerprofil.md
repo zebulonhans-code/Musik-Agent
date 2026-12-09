@@ -64,10 +64,13 @@ Vier Stilrichtungen. Jeder Song nutzt genau eine davon.
 - Im Style-Prompt nie den Künstlernamen nennen (Suno lehnt das ab, und es soll unser eigener Sound sein).
 
 ### Für alle Richtungen
-- **Kein gesprochenes Intro** (Tim, 10.12.: gesprochene Anfänge klingen bei Suno nach Roboter/Computerstimme).
-  Songs starten mit einem instrumentalen Intro (`[Intro]` mit Instrument-Hinweis, ohne Text) oder direkt mit
-  gerappter Strophe bzw. gesungener Hook. Keine `[spoken]`-Zeilen, auch nicht im Outro; im Style nie `spoken intro`.
-  Negative Style immer ergänzen um: `robotic voice, vocoder, text-to-speech, spoken word`.
+- **Gesprochene Intros/Outros nur ab und zu** (Tim, 10.12.: bei uns klangen sie oft nach Roboter, bei seinen
+  eigenen Suno-Versuchen früher nicht). Standard: instrumentales Intro oder direkt Rap/Hook. Höchstens bei
+  jedem dritten Song ein gesprochener Teil, dann so: kurzer, natürlicher Satz in Alltagssprache, schlichter Tag
+  `[Spoken Word]` ohne gestapelte Anweisungen wie `[pads, male voice, spoken]`, nicht `spoken intro` in den Style.
+  Negative Style immer ergänzen um: `robotic voice, vocoder, text-to-speech`.
+  Beim Anhören fragen, ob gesprochene Stellen künstlich/robotisch klingen; wenn ja, den anderen Take nehmen
+  oder Tim darauf hinweisen.
 - Reiner Studio-Sound: kein Live-Publikum, kein Jubel, keine Crowd-Geräusche.
 - Kein Schlager, keine Pop-Vocals, kein übertriebenes Auto-Tune
   (Techno ist bei C ausdrücklich erwünscht, kommerzielles EDM nicht).

@@ -34,7 +34,7 @@ für Produktion und Download. Ablage: `/mnt/project-files/songs/` (Projektdateie
 ## 2. Songtexte in 2–3 Stilrichtungen
 - Zum gewählten Thema **2 bis 3 Versionen in verschiedenen Stilrichtungen** schreiben
   (siehe Künstlerprofil): A) Rap-Punk, B) reiner Punk, C) Rap-Techno mit Punk-Einfluss und
-  viel Bass, D) Tanz-Rap (Deutschrap über Drum and Bass, tanzbar, oft weibliche Stimme, angelehnt an den
+  viel Bass, D) Tanz-Rap (Deutschrap über Drum and Bass, tanzbar, Stimme im Wechsel weiblich, männlich oder Duett, angelehnt an den
   Sound, den Tim von Trainbombing mag; Künstlername nie in den Style-Prompt).
   Pro Thema die 3 am besten passenden Richtungen wählen; Tanz-Rap bei Lebensthemen bevorzugt.
 - Jede Version ist ein eigener Text, passend zur Richtung (Punk: kurze Zeilen, kein Rap;

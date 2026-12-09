@@ -47,12 +47,20 @@ Vier Stilrichtungen. Jeder Song nutzt genau eine davon.
 ### D) Tanz-Rap / Drum-and-Bass-Rap (angelehnt an den Sound, den Tim von Trainbombing mag)
 - Deutschrap über Drum and Bass: rollende Breakbeats, wummernder Sub-Bass, tanzbar,
   eingängige gesungene Hook, Strophen gerappt. 170 bis 175 BPM.
-- Stimme abwechseln: oft weibliche Rap-Stimme (bei Suno `vocal_gender: female`), mal männlich.
+- Stimme im Wechsel (Tims Wunsch vom 9.12.): weiblich, männlich oder beides als Duett.
+  Reihenfolge: nach der Stimme des letzten Tanz-Rap-Songs (steht in meta.json unter `stimme`)
+  die nächste nehmen: weiblich → männlich → Duett → weiblich. Passt die Perspektive des Textes klar
+  zu einer Stimme (z. B. Mutter erzählt), darf davon abgewichen werden; im Bericht kurz sagen warum.
+  - weiblich: Style `female rap vocals`, Suno `vocal_gender: female`, Negative `male vocals`
+  - männlich: Style `male rap vocals`, Suno `vocal_gender: male`, Negative `female vocals`
+  - Duett: Style `male and female rap vocals, duet, trading verses, both on the hook`, kein
+    `vocal_gender` setzen, im Text Abschnitte markieren: `[Verse 1: male]`, `[Verse 2: female]`,
+    `[Chorus: both]`. Ein Duett braucht zwei Perspektiven im Text (z. B. Mutter und Vater, zwei Freunde).
 - Stimmung: Selbstironie, Wut, Trost, Durchhalten, Tanzen gegen den Frust. Themen: Druck,
   Masken, Fassade aufrechterhalten, leise Wahrheiten, kleine Momente, die erst im Rückblick
   groß werden. Ehrlich und persönlich, Ich-Perspektive.
 - Passt besonders zu Lebensthemen, geht aber auch politisch.
-- Style-Beispiel: `german rap, drum and bass, rolling breakbeats, heavy sub bass, liquid dnb pads, danceable, catchy sung hook, female rap vocals, emotional, 174 bpm, studio recording`
+- Style-Beispiel: `german rap, drum and bass, rolling breakbeats, heavy sub bass, liquid dnb pads, danceable, catchy sung hook, female rap vocals, emotional, 174 bpm, studio recording` (Stimme je nach Wechsel austauschen)
 - Im Style-Prompt nie den Künstlernamen nennen (Suno lehnt das ab, und es soll unser eigener Sound sein).
 
 ### Für alle Richtungen

@@ -74,8 +74,36 @@ def sammeln():
     return liste
 
 
-def seite(liste, modus):
-    daten = json.dumps({"modus": modus, "songs": liste}, ensure_ascii=False).replace("<", "\\u003c")
+INSTA = SONGS.parent / "instagram"
+
+
+def slugify(s):
+    t = s.lower()
+    for a, b in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss")):
+        t = t.replace(a, b)
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+
+
+def sammeln_insta():
+    posts = []
+    if not INSTA.exists():
+        return posts
+    for d in sorted(INSTA.iterdir(), key=lambda x: x.stat().st_mtime, reverse=True):
+        if not d.is_dir():
+            continue
+        t = d.name
+        reel, text, cover = d / f"{t} - Reel.mp4", d / f"{t} - Text.txt", d / f"{t} - Cover.jpg"
+        if not (reel.exists() and text.exists()):
+            continue
+        posts.append({"titel": t, "slug": slugify(t), "text": text.read_text(),
+                      "reel_ordner": f"../instagram/{t}/{reel.name}",
+                      "cover_ordner": f"../instagram/{t}/{cover.name}" if cover.exists() else "",
+                      "_reel": str(reel), "_cover": str(cover) if cover.exists() else ""})
+    return posts
+
+
+def seite(liste, modus, insta=()):
+    daten = json.dumps({"modus": modus, "songs": liste, "insta": [{k: v for k, v in x.items() if not k.startswith("_")} for x in insta]}, ensure_ascii=False).replace("<", "\\u003c")
     return VORLAGE.replace("/*DATEN*/", daten)
 
 
@@ -118,14 +146,17 @@ audio{width:100%;margin:8px 0 4px;height:44px}
 .hint{font-size:13px;color:var(--mut);margin:4px 0 0}
 details{margin:6px 0}summary{cursor:pointer;color:var(--red);font-weight:600;min-height:32px}
 pre{white-space:pre-wrap;font:14px/1.5 Archivo,sans-serif;margin:6px 0 0;color:var(--ink)}
+video{width:100%;max-width:300px;aspect-ratio:9/16;background:#000;display:block;margin:8px 0}
 .wahl{gap:8px}.wahl input{width:22px;height:22px;accent-color:var(--red);margin:0}
 .bar{position:sticky;bottom:0;background:var(--ink);color:var(--bg);padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;z-index:2}
 .bar[hidden]{display:none}.bar .b{border-color:var(--bg)}
 .msg{font-size:14px;margin:4px 0 0;color:var(--red)}
 .leer{color:var(--mut)}
 </style></head><body><div class="wrap">
-<h1>Die Ki-Putten <span>Songs</span></h1>
+<h1><span style="white-space:nowrap;color:inherit">Die Ki&#8209;Putten</span> <span>Songs</span></h1>
 <p class="lead" id="lead">Alle Songs zum Anhören. Freigegebene Songs kannst du hier direkt abspielen, einzeln als MP3 speichern oder mehrere auswählen und zusammen als ZIP speichern. Die anderen hörst du über Suno.</p>
+<h2>Instagram-Posts</h2><p class="hint" style="margin:-6px 0 12px">Posts auswählen und auf „Auswahl teilen“ tippen: Die Texte mit Hashtags landen in der Zwischenablage, dann öffnet sich für jeden Reel das Teilen-Menü deines Handys (WhatsApp, Instagram, Mail …).</p><div id="insta"></div>
+<div class="btns" id="ibtns"><button class="b" id="ialle">Alle auswählen</button><button class="b rot" id="ishare">Auswahl teilen</button><button class="b" id="icopy">Texte kopieren</button><button class="b" id="izip">Als ZIP</button></div><p class="msg" id="imsg" role="status"></p>
 <h2>Freigegeben</h2><div id="frei"></div>
 <h2>Warten auf deine Auswahl</h2><div id="offen"></div>
 <h2>Tests</h2><p class="hint" style="margin:-6px 0 12px">Die ersten Probesongs vom 4.12., bevor der tägliche Ablauf stand. Je zwei Takes.</p><div id="tests"></div>
@@ -164,6 +195,53 @@ function karte(g,gi){
   return `<article class="song ${g.gruppe==='frei'?'frei':''}"><h3>${e(g.titel)}</h3><p class="meta">${e(datum(g.datum))}${g.thema?' · '+e(g.thema):''}</p>${g.versionen.map((v,i)=>version(v,i,gi)).join('')}</article>`;
 }
 const fill=(id,arr)=>{document.getElementById(id).innerHTML=arr.length?arr.map(karte).join(''):'<p class="leer">Gerade nichts.</p>'};
+{
+  const I=D.insta||[];const box=document.getElementById('insta');
+  const rp=x=>ORDNER?x.reel_ordner:'insta/'+x.slug+'.mp4', cp=x=>ORDNER?x.cover_ordner:(x.cover_ordner?'insta/'+x.slug+'.jpg':'');
+  box.innerHTML=I.length?I.map((x,i)=>`<article class="song"><h3>${e(x.titel)}</h3><video controls preload="none" playsinline src="${e(rp(x))}" ${cp(x)?`poster="${e(cp(x))}"`:''}></video><div class="btns"><label class="b wahl"><input type="checkbox" class="ipick" data-i="${i}"> Auswählen</label><button class="b rot ione" data-i="${i}">Teilen</button></div><details><summary>Text und Hashtags</summary><pre>${e(x.text)}</pre></details></article>`).join(''):'<p class="leer">Noch keine fertigen Posts.</p>';
+  document.getElementById('ibtns').hidden=!I.length;
+  const ip=[...document.querySelectorAll('.ipick')],im=document.getElementById('imsg');
+  const sel=()=>ip.filter(c=>c.checked).map(c=>I[+c.dataset.i]);
+  document.getElementById('ialle').addEventListener('click',()=>ip.forEach(c=>c.checked=true));
+  document.getElementById('icopy').addEventListener('click',async()=>{
+    const s=sel().length?sel():I;
+    const txt=s.map(x=>'=== '+x.titel+' ===\n'+x.text.trim()).join('\n\n');
+    try{await navigator.clipboard.writeText(txt);im.textContent=s.length+' Texte kopiert.'}catch(_){im.textContent='Kopieren ging nicht, öffne die Texte einzeln.'}
+  });
+  const dlp=()=>window.claude?.use?window.claude.use('downloads'):Promise.resolve(null);
+  const fehler=err=>err&&err.code==='declined'?'Abgebrochen.':err&&err.code==='host_unavailable'?'Die App kann hier nicht teilen. Öffne die Seite im Browser.':'Das hat nicht geklappt.';
+  async function teilen(list){
+    const txt=list.map(x=>'=== '+x.titel+' ===\n'+x.text.trim()).join('\n\n');
+    try{await navigator.clipboard.writeText(txt)}catch(_){}
+    const dl=await dlp();
+    if(!dl){im.textContent=ORDNER?'Teilen geht nur in der Claude-App.':'Teilen geht hier nicht.';return}
+    let n=0;
+    for(const x of list){im.textContent=`Reel ${++n} von ${list.length}: ${x.titel} …`;
+      const blob=await (await fetch(rp(x))).blob();
+      try{await dl.save({filename:x.titel+' - Reel.mp4',data:blob})}
+      catch(err){if(err&&err.code==='rate_limited'){await new Promise(r=>setTimeout(r,1500));try{await dl.save({filename:x.titel+' - Reel.mp4',data:blob})}catch(e2){im.textContent=fehler(e2);return}}else{im.textContent=fehler(err);return}}
+    }
+    im.textContent=list.length+(list.length>1?' Reels geteilt. ':' Reel geteilt. ')+'Die Texte sind in der Zwischenablage.';
+  }
+  document.getElementById('ishare').addEventListener('click',()=>{const s=sel();if(!s.length){im.textContent='Erst Posts auswählen.';return}teilen(s)});
+  document.querySelectorAll('.ione').forEach(b=>b.addEventListener('click',()=>teilen([I[+b.dataset.i]])));
+  document.getElementById('izip').addEventListener('click',async()=>{
+    const s=sel();if(!s.length){im.textContent='Erst Posts auswählen.';return}
+    if(!window.JSZip){im.textContent='ZIP geht gerade nicht.';return}
+    try{const zip=new JSZip();let n=0;
+      for(const x of s){im.textContent=`Lade ${++n} von ${s.length} …`;
+        zip.file(x.titel+' - Reel.mp4',await (await fetch(rp(x))).blob());
+        if(cp(x))zip.file(x.titel+' - Cover.jpg',await (await fetch(cp(x))).blob());
+        zip.file(x.titel+' - Text.txt',x.text);}
+      zip.file('Alle Texte.txt',s.map(x=>'=== '+x.titel+' ===\n'+x.text.trim()).join('\n\n'));
+      im.textContent='Packe ZIP …';const blob=await zip.generateAsync({type:'blob'});const name='Ki-Putten-Instagram.zip';
+      if(ORDNER){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();im.textContent='Fertig.';return}
+      const dl=window.claude?.use?await window.claude.use('downloads'):null;
+      if(!dl){im.textContent='Speichern geht hier nicht.';return}
+      await dl.save({filename:name,data:blob});im.textContent='Gespeichert.';
+    }catch(err){im.textContent=err&&err.code==='declined'?'Abgebrochen.':err&&err.code==='host_unavailable'?'Die App kann hier nicht speichern. Öffne die Seite im Browser.':'Das hat nicht geklappt.'}
+  });
+}
 fill('frei',D.songs.filter(g=>g.gruppe==='frei').map(g=>({...g,versionen:g.versionen.filter(v=>v.status==='freigegeben')})));
 fill('offen',D.songs.filter(g=>g.gruppe==='offen'));
 fill('tests',D.songs.filter(g=>g.gruppe==='test'));
@@ -209,7 +287,8 @@ if(!ORDNER){
 
 def main():
     liste = sammeln()
-    (SONGS / "index.html").write_text(seite(liste, "ordner"))
+    insta = sammeln_insta()
+    (SONGS / "index.html").write_text(seite(liste, "ordner", insta))
     if OUT.exists():
         shutil.rmtree(OUT)
     (OUT / "audio").mkdir(parents=True)
@@ -220,7 +299,14 @@ def main():
                 ziel = OUT / "audio" / Path(p).name
                 shutil.copy2(SONGS / p, ziel)
                 dateien.append({"as": f"audio/{ziel.name}", "path": str(ziel)})
-    (OUT / "index.html").write_text(seite(liste, "artifact"))
+    (OUT / "insta").mkdir()
+    for x in insta:
+        for src, ext in ((x["_reel"], "mp4"), (x["_cover"], "jpg")):
+            if src:
+                ziel = OUT / "insta" / f"{x['slug']}.{ext}"
+                shutil.copy2(src, ziel)
+                dateien.append({"as": f"insta/{ziel.name}", "path": str(ziel)})
+    (OUT / "index.html").write_text(seite(liste, "artifact", insta))
     print(json.dumps(dateien, ensure_ascii=False))
 
 

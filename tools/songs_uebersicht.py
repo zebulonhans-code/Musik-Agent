@@ -52,6 +52,9 @@ def sammeln():
             if isinstance(a, str) and a.endswith(".mp3") and a not in mp3s:
                 mp3s.append(a)
         wav = m.get("audio") if isinstance(m.get("audio"), str) and m["audio"].endswith(".wav") else None
+        if not wav and m.get("status") == "freigegeben":
+            w = sorted(d.glob("*.wav"))
+            wav = w[0].name if w else None
         status = m.get("status", "")
         if status == "audio_fertig":
             status = "test"
@@ -64,6 +67,7 @@ def sammeln():
             "mp3": [f"{d.name}/{x}" for x in mp3s if (d / x).exists()],
             "wav": f"{d.name}/{wav}" if wav and (d / wav).exists() else "",
             "dauer": m.get("dauer_s"), "text": lyr,
+            "wav_spaeter": status == "freigegeben" and not (wav and (d / wav).exists()),
         })
     liste = sorted(gruppen.values(), key=lambda g: g["datum"], reverse=True)
     for g in liste:
@@ -181,13 +185,16 @@ function version(v,i,gi){
     if(v.mp3.length>1)h+=`<p class="hint" style="margin:8px 0 0">${takeName(p,j,v.mp3.length)}</p>`;
     h+=`<audio controls preload="none" src="${e(src(p))}"></audio><div class="btns"><label class="b wahl"><input type="checkbox" class="pick" data-p="${e(src(p))}"> Auswählen</label>`;
     h+=ORDNER?`<a class="b rot" href="${e(p)}" download>MP3 speichern</a>`:`<button class="b rot dl" data-p="${e(src(p))}">MP3 speichern</button>`;
-    if(j===0&&v.wav&&ORDNER)h+=`<a class="b" href="${e(v.wav)}" download>WAV für DistroKid</a>`;
+    if(j===0&&v.wav&&(ORDNER||!v.wav_gross))h+=ORDNER?`<a class="b" href="${e(v.wav)}" download>WAV speichern</a>`:`<button class="b dl" data-p="wav/${e(v.wav.split('/').pop())}">WAV speichern</button>`;
     h+=`</div><p class="msg" role="status"></p>`;
   }
   const links=v.mp3.length?v.suno_alle.slice(0,1):v.suno_alle;
   if(links.length){h+='<div class="btns">'+links.map((u,n)=>u.startsWith('https://')?`<a class="b" href="${e(u)}">${links.length>1?'Take '+(n+1)+' bei Suno':'Bei Suno anhören'}</a>`:'').join('')+'</div>';}
   if(!v.mp3.length&&links.length)h+='<p class="hint">In der Suno-App kannst du den Song auch herunterladen.</p>';
-  if(v.wav&&!ORDNER)h+='<p class="hint">Die WAV für DistroKid liegt im Projektordner unter songs/'+e(v.ordner)+'.</p>';
+  if(v.wav&&!v.mp3.length)h+=ORDNER?`<div class="btns"><a class="b" href="${e(v.wav)}" download>WAV speichern</a></div>`:`<div class="btns"><button class="b dl" data-p="wav/${e(v.wav.split('/').pop())}">WAV speichern</button></div><p class="msg" role="status"></p>`;
+  if(v.wav&&v.wav_gross&&!ORDNER)h+='<p class="hint">Die WAV ist zu groß für diese Seite. Du findest sie in der Projekt-Bibliothek unter songs/'+e(v.ordner)+'.</p>';
+  else if(v.wav)h+='<p class="hint">WAV ist die verlustfreie Datei für DistroKid (groß, ca. 30 MB, Laden dauert etwas).</p>';
+  else if(v.wav_spaeter)h+='<p class="hint">WAV kommt nach dem 30.12., wenn es wieder Download-Credits gibt.</p>';
   if(v.text)h+=`<details><summary>Text</summary><pre>${e(v.text)}</pre></details>`;
   return h+'</div>';
 }
@@ -299,6 +306,17 @@ def main():
                 ziel = OUT / "audio" / Path(p).name
                 shutil.copy2(SONGS / p, ziel)
                 dateien.append({"as": f"audio/{ziel.name}", "path": str(ziel)})
+    (OUT / "wav").mkdir()
+    for g in liste:
+        for v in g["versionen"]:
+            if v["wav"]:
+                quelle = SONGS / v["wav"]
+                if quelle.stat().st_size > 32 * 1024 * 1024:
+                    v["wav_gross"] = True  # zu groß für die Seite, liegt im Projektordner
+                    continue
+                ziel = OUT / "wav" / quelle.name
+                shutil.copy2(quelle, ziel)
+                dateien.append({"as": f"wav/{ziel.name}", "path": str(ziel)})
     (OUT / "insta").mkdir()
     for x in insta:
         for src, ext in ((x["_reel"], "mp4"), (x["_cover"], "jpg")):

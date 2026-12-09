@@ -101,6 +101,7 @@ für Produktion und Download. Ablage: `/mnt/project-files/songs/` (Projektdateie
   3000×3000 (Titel unten in zwei Zeilen, Bandname frei ohne Umrandung, Position je nach Motiv), Vorschau prüfen:
   Text darf das Motiv nicht verdecken, nichts abgeschnitten. Ist eine Zeile kurz, `textLength` weglassen. Solange Gemini mit Fehler 429 (keine Abrechnung) antwortet: **Tim erstellt das Motiv selbst.** Der Agent schickt ihm dazu einen fertigen Bild-Prompt (Deutsch, ohne Text im Bild, quadratisch), speichert ihn als `cover_bildprompt.txt` im Song-Ordner (Bildstil siehe „Cover-Vielfalt“ unten), speichert ihn zusätzlich als `bild-prompts/JJJJ-MM-TT Titel (Stil).txt`, trägt ihn in `bild-prompts/alle_bild_prompts.md` ein und hängt beide Dateien an die Nachricht an, damit sie in Tims Bibliothek landen. Dann wartet er, bis Tim das Bild im Thread hochlädt; dann Typo, Cover und Reel wie oben.
   Fertiges Cover zusätzlich als `cover/<Songtitel>.jpg` ablegen (Ordner auf oberster Ebene der Projektdateien, nur verwendete Cover, keine verworfenen).
+  Fertigen Instagram-Post zusätzlich in `instagram/<Songtitel>/` ablegen: `<Songtitel> - Reel.mp4`, `<Songtitel> - Text.txt` (Caption), `<Songtitel> - Cover.jpg`. Nur aktuelle Fassungen, nichts aus `verworfen/`.
   Dazu `instagram_reel.mp4` mit `release.make_reel` (1080×1920, 30 s ab dem ersten Refrain).
 - **Social-Caption** (`instagram_caption.txt`, gilt für Facebook und Instagram): 2–4 Zeilen Haltung zum Thema, eine
   Textzeile aus dem Refrain, Hinweis „KI-unterstützt produziert“, 10–15 passende Hashtags

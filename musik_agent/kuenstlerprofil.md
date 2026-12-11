@@ -71,6 +71,9 @@ Vier Stilrichtungen. Jeder Song nutzt genau eine davon.
   Negative Style immer ergänzen um: `robotic voice, vocoder, text-to-speech`.
   Beim Anhören fragen, ob gesprochene Stellen künstlich/robotisch klingen; wenn ja, den anderen Take nehmen
   oder Tim darauf hinweisen.
+  Test 11.12. (Keiner haftet, Rap-Techno): auch mit schlichtem `[Spoken Word]` klang das Intro in beiden Takes
+  robotisch. Bei Rap-Techno deshalb kein Spoken Word, und im Style `raw natural ... rap vocals, dry human voice`,
+  Negative zusätzlich `vocal effects, pitch correction`.
 - Reiner Studio-Sound: kein Live-Publikum, kein Jubel, keine Crowd-Geräusche.
 - Kein Schlager, keine Pop-Vocals, kein übertriebenes Auto-Tune
   (Techno ist bei C ausdrücklich erwünscht, kommerzielles EDM nicht).
